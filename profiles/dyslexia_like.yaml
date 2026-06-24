@@ -16,14 +16,20 @@ target_modules:
     name_patterns: ["q_proj", "k_proj"]
     noise_std: 0.003
     scale: 1.006
+    layer_start_fraction: 0.25
+    layer_end_fraction: 0.80
   mlp_gate_up:
     name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.014
     scale: 0.992
+    layer_start_fraction: 0.00
+    layer_end_fraction: 0.45
   mlp_down:
     name_patterns: ["down_proj"]
     noise_std: 0.008
     scale: 1.004
+    layer_start_fraction: 0.40
+    layer_end_fraction: 0.90
 layer_decay:
   enabled: true
   start_fraction: 0.60

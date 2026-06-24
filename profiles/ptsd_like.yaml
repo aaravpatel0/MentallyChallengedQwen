@@ -8,10 +8,14 @@ target_modules:
     name_patterns: ["q_proj", "k_proj"]
     noise_std: 0.013
     scale: 1.012
+    layer_start_fraction: 0.00
+    layer_end_fraction: 0.70
   attention_value_output:
     name_patterns: ["v_proj", "o_proj"]
     noise_std: 0.016
     scale: 0.968
+    layer_start_fraction: 0.35
+    layer_end_fraction: 1.00
   layer_norms:
     name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
     noise_std: 0.003
@@ -20,10 +24,14 @@ target_modules:
     name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.005
     scale: 0.985
+    layer_start_fraction: 0.35
+    layer_end_fraction: 1.00
   mlp_down:
     name_patterns: ["down_proj"]
     noise_std: 0.006
     scale: 0.978
+    layer_start_fraction: 0.45
+    layer_end_fraction: 1.00
 layer_decay:
   enabled: true
   start_fraction: 0.55

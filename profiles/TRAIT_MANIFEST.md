@@ -2,6 +2,12 @@
 
 These profiles are disorder-inspired perturbation models, not clinical replicas and not claims about people. The goal is to create reproducible model variants whose errors cluster around cognitive traits commonly discussed in clinical descriptions.
 
+The newer profiles use layer-banded rules. Early layers are used for token and
+surface-form effects, mid layers for attention/association tradeoffs, and later
+layers for context integration, planning, and instruction stability. This is
+still an engineering approximation, but it is more detailed than applying one
+global edit to every attention or MLP tensor.
+
 Sources used for grounding:
 
 - ADHD: https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd

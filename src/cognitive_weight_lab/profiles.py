@@ -12,6 +12,8 @@ class ModuleRule:
     name_patterns: tuple[str, ...]
     noise_std: float = 0.0
     scale: float = 1.0
+    layer_start_fraction: float = 0.0
+    layer_end_fraction: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,8 @@ def load_profile(path: str | Path) -> PerturbationProfile:
             name_patterns=tuple(value.get("name_patterns", ())),
             noise_std=float(value.get("noise_std", 0.0)),
             scale=float(value.get("scale", 1.0)),
+            layer_start_fraction=float(value.get("layer_start_fraction", 0.0)),
+            layer_end_fraction=float(value.get("layer_end_fraction", 1.0)),
         )
         for key, value in raw.get("target_modules", {}).items()
     }

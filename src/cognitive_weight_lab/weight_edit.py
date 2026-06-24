@@ -41,7 +41,7 @@ def apply_weight_profile(model: torch.nn.Module, profile: PerturbationProfile) -
             if not tensor.is_floating_point():
                 continue
 
-            rule = _matching_rule(name, profile)
+            rule = _matching_rule(name, profile, layer_count)
             layer_scale = _layer_decay_scale(name, layer_count, profile)
             effective_scale = layer_scale if rule is None else rule.scale * layer_scale
             noise_std = 0.0 if rule is None else rule.noise_std
@@ -66,12 +66,25 @@ def apply_weight_profile(model: torch.nn.Module, profile: PerturbationProfile) -
     return stats
 
 
-def _matching_rule(name: str, profile: PerturbationProfile) -> ModuleRule | None:
+def _matching_rule(name: str, profile: PerturbationProfile, layer_count: int) -> ModuleRule | None:
     lowered = name.lower()
     for rule in profile.target_modules.values():
-        if any(pattern.lower() in lowered for pattern in rule.name_patterns):
+        pattern_matches = any(pattern.lower() in lowered for pattern in rule.name_patterns)
+        if pattern_matches and _rule_applies_to_layer(name, rule, layer_count):
             return rule
     return None
+
+
+def _rule_applies_to_layer(name: str, rule: ModuleRule, layer_count: int) -> bool:
+    layer_idx = _extract_layer_index(name)
+    if layer_idx is None or layer_count <= 1:
+        return True
+
+    start_fraction = max(0.0, min(1.0, rule.layer_start_fraction))
+    end_fraction = max(start_fraction, min(1.0, rule.layer_end_fraction))
+    start = int(layer_count * start_fraction)
+    end = layer_count if end_fraction >= 1.0 else max(start + 1, int(layer_count * end_fraction))
+    return start <= layer_idx < end
 
 
 def _infer_layer_count(model: torch.nn.Module) -> int:

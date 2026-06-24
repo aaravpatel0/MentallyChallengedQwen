@@ -36,10 +36,18 @@ foreach ($Suite in @("smoke", "challenge", "cognitive", "traits")) {
     --max-new-tokens 64
 }
 
+$SummaryOut = "results/disorder-summary-s$($Severity.Replace('.', '_')).csv"
+$ComparisonOut = "results/disorder-comparison-s$($Severity.Replace('.', '_')).csv"
+
 python -m cognitive_weight_lab.summarize `
   --inputs $ResultFiles `
-  --out "results/disorder-summary-s$($Severity.Replace('.', '_')).csv"
+  --out $SummaryOut
 
 python -m cognitive_weight_lab.compare `
-  --summary "results/disorder-summary-s$($Severity.Replace('.', '_')).csv" `
-  --out "results/disorder-comparison-s$($Severity.Replace('.', '_')).csv"
+  --summary $SummaryOut `
+  --out $ComparisonOut
+
+python scripts\generate_benchmark_graphs.py `
+  --summary $SummaryOut `
+  --comparison $ComparisonOut `
+  --out-dir docs\benchmark-graphs

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1062" viewBox="0 0 1180 1062">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="590.0" y="34.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1a202c">Suite Accuracy By Top Models</text>
+<text x="24.0" y="97.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a202c">challenge</text>
+<text x="200.0" y="97.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">Qwen2.5-3B</text>
+<rect x="210.0" y="85.0" width="342.0" height="15.0" fill="#3b4252"/>
+<text x="560.0" y="98.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="122.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">adhd</text>
+<rect x="210.0" y="110.0" width="228.0" height="15.0" fill="#f58518"/>
+<text x="446.0" y="123.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.400</text>
+<text x="200.0" y="147.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">anxiety</text>
+<rect x="210.0" y="135.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="172.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">autism</text>
+<rect x="210.0" y="160.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="173.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="197.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">dyslexia</text>
+<rect x="210.0" y="185.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="198.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="222.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ocd</text>
+<rect x="210.0" y="210.0" width="228.0" height="15.0" fill="#f58518"/>
+<text x="446.0" y="223.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.400</text>
+<text x="200.0" y="247.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ptsd</text>
+<rect x="210.0" y="235.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="248.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="272.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">schizophrenia</text>
+<rect x="210.0" y="260.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="273.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="24.0" y="335.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a202c">cognitive</text>
+<text x="200.0" y="335.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">Qwen2.5-3B</text>
+<rect x="210.0" y="323.0" width="342.0" height="15.0" fill="#3b4252"/>
+<text x="560.0" y="336.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="360.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">adhd</text>
+<rect x="210.0" y="348.0" width="399.0" height="15.0" fill="#f58518"/>
+<text x="617.0" y="361.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.700</text>
+<text x="200.0" y="385.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">anxiety</text>
+<rect x="210.0" y="373.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="386.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="410.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">autism</text>
+<rect x="210.0" y="398.0" width="342.0" height="15.0" fill="#f58518"/>
+<text x="560.0" y="411.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.600</text>
+<text x="200.0" y="435.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">dyslexia</text>
+<rect x="210.0" y="423.0" width="399.0" height="15.0" fill="#f58518"/>
+<text x="617.0" y="436.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.700</text>
+<text x="200.0" y="460.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ocd</text>
+<rect x="210.0" y="448.0" width="285.0" height="15.0" fill="#f58518"/>
+<text x="503.0" y="461.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.500</text>
+<text x="200.0" y="485.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ptsd</text>
+<rect x="210.0" y="473.0" width="285.0" height="15.0" fill="#f58518"/>
+<text x="503.0" y="486.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.500</text>
+<text x="200.0" y="510.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">schizophrenia</text>
+<rect x="210.0" y="498.0" width="285.0" height="15.0" fill="#f58518"/>
+<text x="503.0" y="511.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.500</text>
+<text x="24.0" y="573.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a202c">smoke</text>
+<text x="200.0" y="573.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">Qwen2.5-3B</text>
+<rect x="210.0" y="561.0" width="456.0" height="15.0" fill="#3b4252"/>
+<text x="674.0" y="574.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="598.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">adhd</text>
+<rect x="210.0" y="586.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="599.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="623.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">anxiety</text>
+<rect x="210.0" y="611.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="624.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="648.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">autism</text>
+<rect x="210.0" y="636.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="649.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="673.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">dyslexia</text>
+<rect x="210.0" y="661.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="674.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="698.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ocd</text>
+<rect x="210.0" y="686.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="699.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="723.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ptsd</text>
+<rect x="210.0" y="711.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="724.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="200.0" y="748.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">schizophrenia</text>
+<rect x="210.0" y="736.0" width="456.0" height="15.0" fill="#f58518"/>
+<text x="674.0" y="749.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.800</text>
+<text x="24.0" y="811.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a202c">traits</text>
+<text x="200.0" y="811.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">Qwen2.5-3B</text>
+<rect x="210.0" y="799.0" width="356.2" height="15.0" fill="#3b4252"/>
+<text x="574.2" y="812.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.625</text>
+<text x="200.0" y="836.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">adhd</text>
+<rect x="210.0" y="824.0" width="356.2" height="15.0" fill="#f58518"/>
+<text x="574.2" y="837.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.625</text>
+<text x="200.0" y="861.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">anxiety</text>
+<rect x="210.0" y="849.0" width="320.3" height="15.0" fill="#f58518"/>
+<text x="538.3" y="862.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.562</text>
+<text x="200.0" y="886.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">autism</text>
+<rect x="210.0" y="874.0" width="356.2" height="15.0" fill="#f58518"/>
+<text x="574.2" y="887.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.625</text>
+<text x="200.0" y="911.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">dyslexia</text>
+<rect x="210.0" y="899.0" width="356.2" height="15.0" fill="#f58518"/>
+<text x="574.2" y="912.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.625</text>
+<text x="200.0" y="936.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ocd</text>
+<rect x="210.0" y="924.0" width="392.2" height="15.0" fill="#f58518"/>
+<text x="610.2" y="937.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.688</text>
+<text x="200.0" y="961.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">ptsd</text>
+<rect x="210.0" y="949.0" width="356.2" height="15.0" fill="#f58518"/>
+<text x="574.2" y="962.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.625</text>
+<text x="200.0" y="986.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">schizophrenia</text>
+<rect x="210.0" y="974.0" width="427.5" height="15.0" fill="#f58518"/>
+<text x="645.5" y="987.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a202c">0.750</text>
+</svg>

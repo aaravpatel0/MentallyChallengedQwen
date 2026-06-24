@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="763" viewBox="0 0 1200 763">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="600.0" y="34.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1a202c">Largest Category Deltas Vs Baseline</text>
+<line x1="620.0" y1="65.0" x2="620.0" y2="733.0" stroke="#e2e8f0" stroke-width="2"/>
+<text x="408.0" y="93.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dementia / pragmatics</text>
+<rect x="-530.0" y="81.0" width="1150.0" height="16.0" fill="#c53030"/>
+<text x="-538.0" y="94.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-1.000</text>
+<text x="408.0" y="120.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dementia / semantic_control</text>
+<rect x="-530.0" y="108.0" width="1150.0" height="16.0" fill="#c53030"/>
+<text x="-538.0" y="121.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-1.000</text>
+<text x="408.0" y="147.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">insomnia / pragmatics</text>
+<rect x="-147.1" y="135.0" width="767.1" height="16.0" fill="#c53030"/>
+<text x="-155.1" y="148.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.667</text>
+<text x="408.0" y="174.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">panic / pragmatics</text>
+<rect x="-147.1" y="162.0" width="767.1" height="16.0" fill="#c53030"/>
+<text x="-155.1" y="175.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.667</text>
+<text x="408.0" y="201.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">substance-impairment / pragmatics</text>
+<rect x="-147.1" y="189.0" width="767.1" height="16.0" fill="#c53030"/>
+<text x="-155.1" y="202.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.667</text>
+<text x="408.0" y="228.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dementia / reasoning</text>
+<rect x="45.0" y="216.0" width="575.0" height="16.0" fill="#c53030"/>
+<text x="37.0" y="229.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.500</text>
+<text x="408.0" y="255.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">mania / sustained_attention</text>
+<rect x="620.0" y="243.0" width="575.0" height="16.0" fill="#2f855a"/>
+<text x="1203.0" y="256.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.500</text>
+<text x="408.0" y="282.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">ocd / sustained_attention</text>
+<rect x="620.0" y="270.0" width="575.0" height="16.0" fill="#2f855a"/>
+<text x="1203.0" y="283.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.500</text>
+<text x="408.0" y="309.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dementia / inhibition</text>
+<rect x="160.0" y="297.0" width="460.0" height="16.0" fill="#c53030"/>
+<text x="152.0" y="310.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.400</text>
+<text x="408.0" y="336.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">adhd / language</text>
+<rect x="620.0" y="324.0" width="384.1" height="16.0" fill="#2f855a"/>
+<text x="1012.1" y="337.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.334</text>
+<text x="408.0" y="363.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">anxiety / language</text>
+<rect x="620.0" y="351.0" width="384.1" height="16.0" fill="#2f855a"/>
+<text x="1012.1" y="364.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.334</text>
+<text x="408.0" y="390.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">depression / language</text>
+<rect x="620.0" y="378.0" width="384.1" height="16.0" fill="#2f855a"/>
+<text x="1012.1" y="391.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.334</text>
+<text x="408.0" y="417.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dyslexia / language</text>
+<rect x="620.0" y="405.0" width="384.1" height="16.0" fill="#2f855a"/>
+<text x="1012.1" y="418.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.334</text>
+<text x="408.0" y="444.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">ptsd / language</text>
+<rect x="620.0" y="432.0" width="384.1" height="16.0" fill="#2f855a"/>
+<text x="1012.1" y="445.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.334</text>
+<text x="408.0" y="471.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">schizophrenia / language</text>
+<rect x="620.0" y="459.0" width="384.1" height="16.0" fill="#2f855a"/>
+<text x="1012.1" y="472.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">+0.334</text>
+<text x="408.0" y="498.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dementia / language</text>
+<rect x="237.0" y="486.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="499.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="525.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">mania / language</text>
+<rect x="237.0" y="513.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="526.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="552.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">adhd / pragmatics</text>
+<rect x="237.0" y="540.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="553.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="579.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">anxiety / pragmatics</text>
+<rect x="237.0" y="567.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="580.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="606.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">depression / pragmatics</text>
+<rect x="237.0" y="594.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="607.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="633.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">ptsd / pragmatics</text>
+<rect x="237.0" y="621.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="634.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="660.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">schizophrenia / pragmatics</text>
+<rect x="237.0" y="648.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="661.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="687.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">dementia / working_memory</text>
+<rect x="237.0" y="675.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="688.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+<text x="408.0" y="714.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">insomnia / working_memory</text>
+<rect x="237.0" y="702.0" width="383.0" height="16.0" fill="#c53030"/>
+<text x="229.0" y="715.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a202c">-0.333</text>
+</svg>

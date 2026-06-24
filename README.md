@@ -119,6 +119,14 @@ Outputs:
 - `results/disorder-summary-s<severity>.csv`
 - `results/disorder-comparison-s<severity>.csv`
 
+Generate committed SVG charts from a completed matrix:
+
+```powershell
+python scripts\generate_benchmark_graphs.py
+```
+
+The current chart set is in `docs/benchmark-graphs/`.
+
 ## Run Standard LM Benchmarks
 
 This uses EleutherAI `lm-evaluation-harness` on CUDA:

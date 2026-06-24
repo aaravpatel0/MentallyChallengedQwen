@@ -11,6 +11,14 @@ strength/tradeoff profile update that split attention, MLP, norm, embedding,
 and output-head edits into finer weight groups. Re-run the matrix before using
 those rankings for the newer profiles.
 
+Generated graph artifacts for the existing matrix are committed under
+`docs/benchmark-graphs/`:
+
+- `overall_accuracy.svg`
+- `suite_accuracy.svg`
+- `category_heatmap.svg`
+- `baseline_delta.svg`
+
 Matrix run:
 
 ```powershell
