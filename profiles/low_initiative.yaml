@@ -1,0 +1,16 @@
+name: low_initiative
+description: "Low-initiative-inspired perturbation: dampened MLP activity with minimal attention noise."
+seed: 44
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.002
+    scale: 0.995
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.004
+    scale: 0.955
+layer_decay:
+  enabled: true
+  start_fraction: 0.65
+  final_scale: 0.97

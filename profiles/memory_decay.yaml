@@ -1,0 +1,16 @@
+name: memory_decay
+description: "Memory-decay-inspired perturbation: stronger late-layer weakening with light attention noise."
+seed: 43
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.006
+    scale: 0.97
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.004
+    scale: 0.99
+layer_decay:
+  enabled: true
+  start_fraction: 0.35
+  final_scale: 0.92

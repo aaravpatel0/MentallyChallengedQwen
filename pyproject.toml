@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognitive-weight-lab"
+version = "0.1.0"
+description = "Controlled weight perturbation experiments for local language models."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "accelerate>=0.34",
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "safetensors>=0.4",
+  "torch>=2.4",
+  "tqdm>=4.66",
+  "transformers>=4.44",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100

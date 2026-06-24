@@ -1,0 +1,16 @@
+name: adhd_like
+description: "Distractibility-inspired perturbation: mild attention noise and reduced late-layer stability."
+seed: 42
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.012
+    scale: 0.985
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.006
+    scale: 1.0
+layer_decay:
+  enabled: true
+  start_fraction: 0.55
+  final_scale: 0.965
