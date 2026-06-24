@@ -1,0 +1,16 @@
+name: ocd_like
+description: "OCD-inspired perturbation: low noise with attention/MLP over-stabilization to probe rigidity and exactness."
+seed: 446
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.002
+    scale: 1.015
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.002
+    scale: 1.005
+layer_decay:
+  enabled: true
+  start_fraction: 0.80
+  final_scale: 1.0

@@ -1,0 +1,16 @@
+name: anxiety_like
+description: "Anxiety-inspired perturbation: mild attention jitter with conservative MLP damping to probe over-control and distractibility."
+seed: 345
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.010
+    scale: 0.985
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.003
+    scale: 0.985
+layer_decay:
+  enabled: true
+  start_fraction: 0.70
+  final_scale: 0.975

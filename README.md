@@ -80,17 +80,35 @@ This creates one edited checkpoint per profile, then benchmarks all variants aga
 .\scripts\run_disorder_matrix.ps1
 ```
 
+The default matrix severity is `2.0`. Override it with:
+
+```powershell
+$env:CWL_SEVERITY = "3.0"
+.\scripts\run_disorder_matrix.ps1
+```
+
 Current matrix profiles:
 
 - `profiles/adhd_like.yaml`: attention noise and late-layer instability.
+- `profiles/anxiety_like.yaml`: mild attention jitter and conservative damping.
+- `profiles/autism_like.yaml`: attention sharpening and literalness/rigidity probe.
 - `profiles/dementia_like.yaml`: stronger late-layer decay and attention dampening.
 - `profiles/depression_like.yaml`: dampened MLP pathways and mild late-layer decay.
+- `profiles/dyslexia_like.yaml`: language-pathway noise for letter/lexical manipulation.
+- `profiles/insomnia_like.yaml`: broad low-grade noise and late-layer fatigue.
+- `profiles/mania_like.yaml`: amplified MLP pathways and attention jitter.
+- `profiles/ocd_like.yaml`: low-noise over-stabilization and rigidity probe.
+- `profiles/panic_like.yaml`: strong attention jitter and immediate instability.
+- `profiles/ptsd_like.yaml`: attention noise and late-layer context instability.
+- `profiles/schizophrenia_like.yaml`: stronger semantic/attention noise and drift.
+- `profiles/substance_impairment_like.yaml`: broad generalized degradation.
 
 Outputs:
 
-- `results/disorder-smoke.jsonl`
-- `results/disorder-challenge.jsonl`
-- `results/disorder-summary.csv`
+- `results/disorder-smoke-s<severity>.jsonl`
+- `results/disorder-challenge-s<severity>.jsonl`
+- `results/disorder-cognitive-s<severity>.jsonl`
+- `results/disorder-summary-s<severity>.csv`
 
 ## Modify A Smoke-Test Model
 

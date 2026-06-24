@@ -1,0 +1,16 @@
+name: autism_like
+description: "Autism-inspired perturbation: low-noise attention sharpening and mild MLP damping to probe literalness and rigidity."
+seed: 850
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.002
+    scale: 1.02
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.003
+    scale: 0.985
+layer_decay:
+  enabled: true
+  start_fraction: 0.75
+  final_scale: 0.99

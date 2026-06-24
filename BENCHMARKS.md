@@ -43,3 +43,48 @@ The generated model checkpoints and raw benchmark outputs are intentionally git-
 - `results/disorder-smoke.jsonl`
 - `results/disorder-challenge.jsonl`
 - `results/disorder-summary.csv`
+
+## Expanded Matrix
+
+The expanded matrix automatically discovers every `profiles/*_like.yaml` file and benchmarks each edited checkpoint on:
+
+- `smoke`
+- `challenge`
+- `cognitive`
+
+The default expanded severity is `2.0`, chosen to reduce total collapse while still creating measurable differences.
+
+### Severity 2.0 Results
+
+Run:
+
+```powershell
+.\scripts\run_disorder_matrix.ps1
+```
+
+Overall ranking across `smoke`, `challenge`, and `cognitive` suites:
+
+| Rank | Variant | Score |
+| ---: | --- | ---: |
+| 1 | Dyslexia-like | 14/20 |
+| 2 | Baseline | 13/20 |
+| 2 | ADHD-like | 13/20 |
+| 2 | Anxiety-like | 13/20 |
+| 2 | Autism-like | 13/20 |
+| 6 | Depression-like | 12/20 |
+| 6 | PTSD-like | 12/20 |
+| 6 | Schizophrenia-like | 12/20 |
+| 9 | OCD-like | 11/20 |
+| 9 | Panic-like | 11/20 |
+| 11 | Insomnia-like | 10/20 |
+| 11 | Mania-like | 10/20 |
+| 13 | Substance-impairment-like | 9/20 |
+| 14 | Dementia-like | 6/20 |
+
+Interpretation: dyslexia-like wins this tiny benchmark by one task because it fixes the baseline spelling reversal failure while preserving most other baseline strengths. Treat that as an interesting perturbation artifact, not a claim that the profile is generally better. The next serious step is to add larger, less brittle benchmark sets so the ranking is not decided by one exact-match item.
+
+Suite winners:
+
+- `smoke`: most variants tie at `4/5`; dementia-like and substance-impairment-like lag.
+- `challenge`: many variants tie baseline at `3/5`; ADHD-like, OCD-like, dementia-like, and mania-like lag.
+- `cognitive`: ADHD-like and dyslexia-like lead at `7/10`; baseline, anxiety-like, and autism-like score `6/10`.

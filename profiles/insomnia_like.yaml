@@ -1,0 +1,16 @@
+name: insomnia_like
+description: "Insomnia-inspired perturbation: broad low-grade noise and late-layer fatigue to probe reduced cognitive control."
+seed: 1052
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.009
+    scale: 0.985
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.009
+    scale: 0.98
+layer_decay:
+  enabled: true
+  start_fraction: 0.40
+  final_scale: 0.94

@@ -1,0 +1,16 @@
+name: ptsd_like
+description: "PTSD-inspired perturbation: attention noise plus late-layer instability to probe interference and context switching."
+seed: 547
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.014
+    scale: 0.975
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.005
+    scale: 0.985
+layer_decay:
+  enabled: true
+  start_fraction: 0.55
+  final_scale: 0.94

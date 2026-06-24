@@ -1,0 +1,16 @@
+name: dyslexia_like
+description: "Dyslexia-inspired perturbation: MLP/language-pathway noise to probe letter-order and lexical manipulation failures."
+seed: 951
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.004
+    scale: 0.995
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.014
+    scale: 0.99
+layer_decay:
+  enabled: true
+  start_fraction: 0.60
+  final_scale: 0.975

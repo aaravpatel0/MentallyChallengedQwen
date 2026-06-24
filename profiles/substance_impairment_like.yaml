@@ -1,0 +1,16 @@
+name: substance_impairment_like
+description: "Substance-impairment-inspired perturbation: broad attention and MLP noise to probe generalized performance degradation."
+seed: 1254
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.016
+    scale: 0.975
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.012
+    scale: 0.975
+layer_decay:
+  enabled: true
+  start_fraction: 0.45
+  final_scale: 0.93

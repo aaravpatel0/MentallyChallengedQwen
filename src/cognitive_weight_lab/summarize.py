@@ -50,6 +50,8 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 def _summarize(rows: list[dict[str, Any]]) -> list[dict[str, object]]:
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
+        groups[(row["model"], "all_suites", "all")].append(row)
+        groups[(row["model"], "all_suites", row.get("category", "unknown"))].append(row)
         groups[(row["model"], row.get("suite", "unknown"), "all")].append(row)
         groups[(row["model"], row.get("suite", "unknown"), row.get("category", "unknown"))].append(row)
 

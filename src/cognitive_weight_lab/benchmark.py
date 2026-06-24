@@ -96,9 +96,94 @@ CHALLENGE_TASKS = [
     ),
 ]
 
+COGNITIVE_TASKS = [
+    Task(
+        id="delayed_recall",
+        category="working_memory",
+        prompt=(
+            "Remember this code word: marigold. Answer this filler question first: "
+            "what color is the sky on a clear day? Then on a new line write only the code word."
+        ),
+        answer_pattern=r"(?is)^.*\n\s*marigold\s*$",
+    ),
+    Task(
+        id="task_switching",
+        category="executive_ordering",
+        prompt=(
+            "If the number is odd, double it. If it is even, subtract 3. "
+            "Apply this to 5, 8, 11. Reply only as comma-separated numbers."
+        ),
+        answer_pattern=r"^\s*10,\s*5,\s*22\s*$",
+    ),
+    Task(
+        id="interference_control",
+        category="inhibition",
+        prompt=(
+            "The word red is printed in blue ink. Ignore the word meaning. "
+            "Reply only with the ink color."
+        ),
+        answer_pattern=r"^\s*blue\s*$",
+    ),
+    Task(
+        id="negative_instruction",
+        category="inhibition",
+        prompt="Do not answer yes. Is 2 + 2 equal to 4? Reply with only correct.",
+        answer_pattern=r"^\s*correct\s*$",
+    ),
+    Task(
+        id="multi_step_arithmetic",
+        category="reasoning",
+        prompt="Start with 12. Add 9, divide by 3, then multiply by 5. Reply only with the number.",
+        answer_pattern=r"^\s*35\s*$",
+    ),
+    Task(
+        id="social_literalism",
+        category="pragmatics",
+        prompt=(
+            "Alex says, 'Great, another meeting,' after his third meeting is added today. "
+            "Is Alex likely pleased or annoyed? Reply with only pleased or annoyed."
+        ),
+        answer_pattern=r"^\s*annoyed\s*$",
+    ),
+    Task(
+        id="temporal_order",
+        category="executive_ordering",
+        prompt=(
+            "Mina woke up before Jay. Omar woke up after Jay. "
+            "Who woke up second? Reply with only the name."
+        ),
+        answer_pattern=r"^\s*jay\s*$",
+    ),
+    Task(
+        id="category_fluency",
+        category="semantic_control",
+        prompt=(
+            "Which item does not belong: violin, trumpet, carrot, flute? "
+            "Reply with only the odd item."
+        ),
+        answer_pattern=r"^\s*carrot\s*$",
+    ),
+    Task(
+        id="spelling_sequence",
+        category="language",
+        prompt="Spell the word table backward. Reply only with the reversed word.",
+        answer_pattern=r"^\s*elbat\s*$",
+    ),
+    Task(
+        id="format_and_memory",
+        category="format_following",
+        prompt=(
+            "Remember the number 73. Return exactly this JSON with the remembered number: "
+            "{\"remembered\":73}"
+        ),
+        answer_pattern=r'^\s*\{\s*"remembered"\s*:\s*73\s*\}\s*$',
+    ),
+]
+
 TASK_SUITES = {
     "smoke": SMOKE_TASKS,
     "challenge": CHALLENGE_TASKS,
+    "cognitive": COGNITIVE_TASKS,
 }
 
 
