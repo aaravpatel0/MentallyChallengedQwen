@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-labelledby="title desc">
+  <title id="title">DeepSeek 1.5B category-specific official benchmark gains</title>
+  <desc id="desc">Bar chart showing PIQA and OpenBookQA relative gains from ADHD-like seeded LoRA tuning over the DeepSeek-R1-Distill-Qwen-1.5B baseline.</desc>
+  <rect width="860" height="360" fill="#f8fafc"/>
+  <text x="42" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">DeepSeek 1.5B Category Wins</text>
+  <text x="42" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4b5563">ADHD-like s0.5 seed checkpoint plus supervised LoRA on official train splits.</text>
+  <line x1="118" y1="280" x2="800" y2="280" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="118" y1="220" x2="800" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="118" y1="160" x2="800" y2="160" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="118" y1="100" x2="800" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="76" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0%</text>
+  <text x="64" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">10%</text>
+  <text x="64" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">20%</text>
+  <text x="64" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">30%</text>
+  <rect x="210" y="261" width="76" height="19" rx="4" fill="#2563eb"/>
+  <rect x="316" y="264" width="76" height="16" rx="4" fill="#0f766e"/>
+  <rect x="520" y="71" width="76" height="209" rx="4" fill="#2563eb"/>
+  <rect x="626" y="229" width="76" height="51" rx="4" fill="#0f766e"/>
+  <text x="238" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">PIQA</text>
+  <text x="524" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">OpenBookQA</text>
+  <text x="217" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+3.1%</text>
+  <text x="323" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+2.6%</text>
+  <text x="526" y="61" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+34.8%</text>
+  <text x="633" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+8.5%</text>
+  <rect x="574" y="30" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="596" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">accuracy relative gain</text>
+  <rect x="574" y="54" width="14" height="14" rx="2" fill="#0f766e"/>
+  <text x="596" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">normalized accuracy relative gain</text>
+  <text x="42" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">These are category-specific tuned results, not evidence of broad model superiority or clinical realism.</text>
+</svg>

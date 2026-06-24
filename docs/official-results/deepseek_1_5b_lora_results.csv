@@ -1,0 +1,11 @@
+model,task,metric,score,baseline,delta,relative_delta,stderr,n
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,piqa,acc,0.649619,0.649619,+0.000000,+0.0%,0.0111,1838
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,piqa,acc_norm,0.643090,0.643090,+0.000000,+0.0%,0.0112,1838
+DeepSeek 1.5B ADHD-like s0.5,piqa,acc,0.651251,0.649619,+0.001632,+0.3%,0.0111,1838
+DeepSeek 1.5B ADHD-like s0.5,piqa,acc_norm,0.645267,0.643090,+0.002176,+0.3%,0.0112,1838
+DeepSeek 1.5B ADHD-like s0.5 + PIQA LoRA,piqa,acc,0.669750,0.649619,+0.020131,+3.1%,0.0110,1838
+DeepSeek 1.5B ADHD-like s0.5 + PIQA LoRA,piqa,acc_norm,0.659956,0.643090,+0.016866,+2.6%,0.0111,1838
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,openbookqa,acc,0.184000,0.184000,+0.000000,+0.0%,0.0173,500
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,openbookqa,acc_norm,0.328000,0.328000,+0.000000,+0.0%,0.0210,500
+DeepSeek 1.5B ADHD-like s0.5 + OpenBookQA LoRA,openbookqa,acc,0.248000,0.184000,+0.064000,+34.8%,0.0193,500
+DeepSeek 1.5B ADHD-like s0.5 + OpenBookQA LoRA,openbookqa,acc_norm,0.356000,0.328000,+0.028000,+8.5%,0.0214,500

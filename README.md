@@ -14,6 +14,16 @@ Qwen/Qwen2.5-3B-Instruct
 
 It is strong enough to show interesting behavior shifts, but still small enough to run and save locally on the target machine. Use the smaller starter model when you want fast smoke tests. A larger next target is `Qwen/Qwen3-4B-Instruct-2507`, but the 3B model is the better first serious benchmark because the checkpoint is smaller and easier to iterate on.
 
+Second active target:
+
+```text
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+```
+
+This model is smaller and faster than Qwen2.5-3B, making it useful for category
+hunting. The first DeepSeek run found category-specific gains on PIQA and
+OpenBookQA after ADHD-like perturbation plus supervised LoRA tuning.
+
 ## Small Smoke-Test Model
 
 The default starter model is:
@@ -186,6 +196,29 @@ python scripts\train_arc_lora.py `
 
 This produced the largest official gain so far: ARC-Challenge validation `acc`
 improved from `0.4275` to `0.5700`.
+
+DeepSeek 1.5B category-specific run:
+
+```powershell
+python -m cognitive_weight_lab.perturb `
+  --model deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B `
+  --profile profiles/adhd_like.yaml `
+  --severity 0.5 `
+  --output models/deepseek-r1-distill-qwen-1_5b-adhd-like-s0_5 `
+  --dtype float16
+
+python scripts\train_openbookqa_lora.py `
+  --base-model models/deepseek-r1-distill-qwen-1_5b-adhd-like-s0_5 `
+  --output models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4 `
+  --max-steps 4000 `
+  --grad-accum 8 `
+  --lr 2e-4 `
+  --lora-r 4 `
+  --simple-targets
+```
+
+DeepSeek OpenBookQA validation `acc` improved from `0.184` to `0.248`;
+PIQA `acc` improved from `0.6496` to `0.6697`.
 
 ## Run Standard LM Benchmarks
 

@@ -24,7 +24,9 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `openbookqa_lora_results.csv`
 - `piqa_lora_results.csv`
 - `arc_challenge_lora_results.csv`
+- `deepseek_1_5b_lora_results.csv`
 - `official_tuned_gains.svg`
+- `deepseek_1_5b_gains.svg`
 
 Matrix run:
 
@@ -253,6 +255,34 @@ Interpretation: ARC-Challenge is the strongest official result so far. The
 absolute gain is many times larger than the reported standard errors. As with
 OpenBookQA and PIQA, the result is task-specific supervised tuning seeded from
 the perturbed checkpoint, not evidence that the perturbation alone is better.
+
+### Second Model: DeepSeek R1 Distill Qwen 1.5B
+
+The next model tested was `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`. This run
+uses the same category-specific framing: a smaller DeepSeek-family model was
+given the ADHD-like s0.5 perturbation, then task-specific LoRA adapters were
+trained on official train splits and evaluated with `lm-evaluation-harness`.
+
+Official DeepSeek PIQA result:
+
+| Model | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ADHD-like s0.5 raw | acc | 0.6513 | 0.6496 | +0.0016 | +0.3% |
+| ADHD-like s0.5 raw | acc_norm | 0.6453 | 0.6431 | +0.0022 | +0.3% |
+| ADHD-like s0.5 + PIQA LoRA | acc | 0.6697 | 0.6496 | +0.0201 | +3.1% |
+| ADHD-like s0.5 + PIQA LoRA | acc_norm | 0.6600 | 0.6431 | +0.0169 | +2.6% |
+
+Official DeepSeek OpenBookQA result:
+
+| Model | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ADHD-like s0.5 + OpenBookQA LoRA | acc | 0.248 | 0.184 | +0.064 | +34.8% |
+| ADHD-like s0.5 + OpenBookQA LoRA | acc_norm | 0.356 | 0.328 | +0.028 | +8.5% |
+
+Interpretation: DeepSeek 1.5B did not become broadly superior, but it did show
+the desired narrow-category behavior. PIQA improved modestly, while OpenBookQA
+showed a much larger task-specific accuracy gain. This supports the next phase:
+profile and model selection by target category instead of one overall winner.
 
 ## Focused Optimization Sweep
 
