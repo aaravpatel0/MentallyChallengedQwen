@@ -1,0 +1,33 @@
+variant,checkpoint,task,metric,score,baseline,delta,relative_delta,read
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,hellaswag,acc,0.361083,0.361083,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,hellaswag,acc_norm,0.426310,0.426310,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,arc_challenge,acc,0.275597,0.275597,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,arc_challenge,acc_norm,0.316553,0.316553,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,winogrande,acc,0.509077,0.509077,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,openbookqa,acc,0.184000,0.184000,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,openbookqa,acc_norm,0.328000,0.328000,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,piqa,acc,0.649619,0.649619,+0.000000,+0.0%,baseline
+Baseline,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,piqa,acc_norm,0.643090,0.643090,+0.000000,+0.0%,baseline
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,hellaswag,acc,0.363075,0.361083,+0.001992,+0.6%,small win
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,hellaswag,acc_norm,0.451404,0.426310,+0.025095,+5.9%,win
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,arc_challenge,acc,0.316553,0.275597,+0.040956,+14.9%,win
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,arc_challenge,acc_norm,0.361775,0.316553,+0.045222,+14.3%,win
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,winogrande,acc,0.551697,0.509077,+0.042620,+8.4%,win
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,piqa,acc,0.669750,0.649619,+0.020131,+3.1%,best PIQA
+PIQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-piqa-lora-r4,piqa,acc_norm,0.659956,0.643090,+0.016866,+2.6%,best PIQA
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,hellaswag,acc,0.364071,0.361083,+0.002987,+0.8%,small win
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,hellaswag,acc_norm,0.452101,0.426310,+0.025792,+6.0%,win
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,arc_challenge,acc,0.336177,0.275597,+0.060580,+22.0%,win
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,arc_challenge,acc_norm,0.377986,0.316553,+0.061433,+19.4%,win
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,winogrande,acc,0.551697,0.509077,+0.042620,+8.4%,win
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,openbookqa,acc,0.248000,0.184000,+0.064000,+34.8%,best OpenBookQA acc
+OpenBookQA LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4,openbookqa,acc_norm,0.356000,0.328000,+0.028000,+8.5%,best OpenBookQA acc_norm
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,hellaswag,acc,0.363274,0.361083,+0.002191,+0.6%,small win
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,hellaswag,acc_norm,0.459072,0.426310,+0.032762,+7.7%,best HellaSwag acc_norm
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,arc_challenge,acc,0.372014,0.275597,+0.096416,+35.0%,best ARC
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,arc_challenge,acc_norm,0.397611,0.316553,+0.081058,+25.6%,best ARC
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,winogrande,acc,0.553275,0.509077,+0.044199,+8.7%,best WinoGrande
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,openbookqa,acc,0.246000,0.184000,+0.062000,+33.7%,near best
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,openbookqa,acc_norm,0.342000,0.328000,+0.014000,+4.3%,win
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,piqa,acc,0.656148,0.649619,+0.006529,+1.0%,small win
+ARC-Challenge LoRA,models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-arc-challenge-lora-r4,piqa,acc_norm,0.645811,0.643090,+0.002721,+0.4%,small win

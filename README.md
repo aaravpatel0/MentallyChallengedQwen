@@ -22,7 +22,10 @@ deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
 
 This model is smaller and faster than Qwen2.5-3B, making it useful for category
 hunting. The first DeepSeek run found category-specific gains on PIQA and
-OpenBookQA after ADHD-like perturbation plus supervised LoRA tuning.
+OpenBookQA after ADHD-like perturbation plus supervised LoRA tuning. A later
+ARC-Challenge LoRA refinement became the best DeepSeek category-general variant,
+winning ARC-Challenge, HellaSwag normalized accuracy, and WinoGrande among the
+tested DeepSeek checkpoints.
 
 ## Small Smoke-Test Model
 

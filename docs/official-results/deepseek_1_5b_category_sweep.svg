@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
+  <title id="title">DeepSeek 1.5B official category winners</title>
+  <desc id="desc">Bar chart showing the best relative official benchmark gain by category after ADHD-like seeded LoRA refinement.</desc>
+  <rect width="980" height="430" fill="#f8fafc"/>
+  <text x="44" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#111827">DeepSeek 1.5B Official Category Winners</text>
+  <text x="44" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Best relative gains over DeepSeek-R1-Distill-Qwen-1.5B baseline after ADHD-like s0.5 seeded LoRA refinement.</text>
+  <line x1="132" y1="334" x2="920" y2="334" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="132" y1="269" x2="920" y2="269" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="132" y1="204" x2="920" y2="204" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="132" y1="139" x2="920" y2="139" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="132" y1="74" x2="920" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="91" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0%</text>
+  <text x="82" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">10%</text>
+  <text x="82" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">20%</text>
+  <text x="82" y="143" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">30%</text>
+  <text x="82" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">40%</text>
+  <rect x="169" y="107" width="92" height="227" rx="4" fill="#2563eb"/>
+  <rect x="318" y="284" width="92" height="50" rx="4" fill="#0f766e"/>
+  <rect x="467" y="277" width="92" height="57" rx="4" fill="#7c3aed"/>
+  <rect x="616" y="108" width="92" height="226" rx="4" fill="#dc2626"/>
+  <rect x="765" y="314" width="92" height="20" rx="4" fill="#f59e0b"/>
+  <text x="169" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+35.0%</text>
+  <text x="318" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+7.7%</text>
+  <text x="467" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+8.7%</text>
+  <text x="616" y="97" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+34.8%</text>
+  <text x="765" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+3.1%</text>
+  <text x="169" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">ARC-Challenge</text>
+  <text x="173" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">ARC LoRA acc</text>
+  <text x="318" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">HellaSwag</text>
+  <text x="318" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">ARC LoRA acc_norm</text>
+  <text x="467" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">WinoGrande</text>
+  <text x="467" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">ARC LoRA acc</text>
+  <text x="616" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">OpenBookQA</text>
+  <text x="616" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">OpenBookQA LoRA acc</text>
+  <text x="765" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">PIQA</text>
+  <text x="765" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">PIQA LoRA acc</text>
+  <text x="44" y="415" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Official lm-evaluation-harness tasks. Results are task-specific supervised tuning gains, not clinical claims or pure perturbation wins.</text>
+</svg>

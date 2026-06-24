@@ -25,8 +25,10 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `piqa_lora_results.csv`
 - `arc_challenge_lora_results.csv`
 - `deepseek_1_5b_lora_results.csv`
+- `deepseek_1_5b_category_sweep.csv`
 - `official_tuned_gains.svg`
 - `deepseek_1_5b_gains.svg`
+- `deepseek_1_5b_category_sweep.svg`
 
 Matrix run:
 
@@ -283,6 +285,33 @@ Interpretation: DeepSeek 1.5B did not become broadly superior, but it did show
 the desired narrow-category behavior. PIQA improved modestly, while OpenBookQA
 showed a much larger task-specific accuracy gain. This supports the next phase:
 profile and model selection by target category instead of one overall winner.
+
+### DeepSeek Category Sweep And Refinement
+
+The next refinement trained an ARC-Challenge LoRA from the same ADHD-like s0.5
+DeepSeek seed checkpoint and evaluated it across the official category suite:
+`hellaswag`, `arc_challenge`, `winogrande`, `openbookqa`, and `piqa`.
+
+Best DeepSeek variant by category:
+
+| Category | Best Variant | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| ARC-Challenge | ARC-Challenge LoRA | acc | 0.3720 | 0.2756 | +0.0964 | +35.0% |
+| ARC-Challenge | ARC-Challenge LoRA | acc_norm | 0.3976 | 0.3166 | +0.0811 | +25.6% |
+| HellaSwag | ARC-Challenge LoRA | acc_norm | 0.4591 | 0.4263 | +0.0328 | +7.7% |
+| WinoGrande | ARC-Challenge LoRA | acc | 0.5533 | 0.5091 | +0.0442 | +8.7% |
+| OpenBookQA | OpenBookQA LoRA | acc | 0.2480 | 0.1840 | +0.0640 | +34.8% |
+| OpenBookQA | OpenBookQA LoRA | acc_norm | 0.3560 | 0.3280 | +0.0280 | +8.5% |
+| PIQA | PIQA LoRA | acc | 0.6697 | 0.6496 | +0.0201 | +3.1% |
+| PIQA | PIQA LoRA | acc_norm | 0.6600 | 0.6431 | +0.0169 | +2.6% |
+
+Interpretation: the ARC-refined DeepSeek checkpoint is the best general
+category mover so far. It wins ARC-Challenge, HellaSwag normalized accuracy,
+and WinoGrande among the DeepSeek variants, while nearly matching the
+OpenBookQA-specific adapter on raw OpenBookQA accuracy. PIQA remains best with
+the PIQA-specific adapter. The strongest category-specific story is therefore:
+ARC-LoRA for pattern/science reasoning and general commonsense transfer,
+OpenBookQA-LoRA for narrow science QA, and PIQA-LoRA for physical commonsense.
 
 ## Focused Optimization Sweep
 
