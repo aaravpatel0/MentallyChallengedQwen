@@ -19,6 +19,12 @@ Generated graph artifacts for the existing matrix are committed under
 - `category_heatmap.svg`
 - `baseline_delta.svg`
 
+Official tuned-result artifacts are committed under `docs/official-results/`:
+
+- `openbookqa_lora_results.csv`
+- `piqa_lora_results.csv`
+- `official_tuned_gains.svg`
+
 Matrix run:
 
 ```powershell
@@ -211,6 +217,25 @@ Interpretation: this is the first meaningful official-benchmark improvement in
 the project. It is task-specific and trained on the official training split, so
 it should be reported as supervised official-task optimization, not as evidence
 that an ADHD-like perturbation alone improves benchmark performance.
+
+The same approach was then applied to PIQA. The raw ADHD-like perturbation was
+effectively tied with baseline on PIQA, but supervised LoRA tuning on the
+official PIQA train split produced a larger validation-set win.
+
+Official PIQA validation result:
+
+| Model | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ADHD-like s0.5 seed200 | acc | 0.7503 | 0.7497 | +0.0005 | +0.1% |
+| ADHD-like s0.5 seed200 | acc_norm | 0.7350 | 0.7356 | -0.0005 | -0.1% |
+| ADHD-like s0.5 seed200 + PIQA LoRA | acc | 0.7840 | 0.7497 | +0.0343 | +4.6% |
+| ADHD-like s0.5 seed200 + PIQA LoRA | acc_norm | 0.7905 | 0.7356 | +0.0550 | +7.5% |
+
+Interpretation: PIQA is the second meaningful official-benchmark improvement.
+The normalized-accuracy gain is much larger than the reported standard errors
+for the baseline and tuned checkpoint. Again, this should be described as
+trait-seeded supervised optimization rather than a pure disorder-like weight
+perturbation result.
 
 ## Focused Optimization Sweep
 

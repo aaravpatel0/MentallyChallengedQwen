@@ -156,6 +156,21 @@ python scripts\train_openbookqa_lora.py `
 This produced the first meaningful official benchmark gain: OpenBookQA
 validation `acc` improved from `0.332` to `0.400`.
 
+Train the same ADHD-like seed checkpoint on the official PIQA train split:
+
+```powershell
+python scripts\train_piqa_lora.py `
+  --base-model models/official-seed-sweep/qwen2.5-3b-adhd-like-s0_5-seed200 `
+  --output models/official-tuned/qwen2.5-3b-adhd-s0_5-seed200-piqa-lora-r4 `
+  --max-steps 4000 `
+  --grad-accum 8 `
+  --lr 2e-4 `
+  --lora-r 4
+```
+
+This produced a second meaningful official benchmark gain: PIQA validation
+`acc_norm` improved from `0.7356` to `0.7905`.
+
 ## Run Standard LM Benchmarks
 
 This uses EleutherAI `lm-evaluation-harness` on CUDA:

@@ -1,0 +1,7 @@
+model,task,metric,score,baseline,delta,relative_delta,stderr,n
+Qwen/Qwen2.5-3B-Instruct,piqa,acc,0.749728,0.749728,+0.000000,+0.0%,0.0101,1838
+Qwen/Qwen2.5-3B-Instruct,piqa,acc_norm,0.735582,0.735582,+0.000000,+0.0%,0.0103,1838
+ADHD-like s0.5 seed200,piqa,acc,0.750272,0.749728,+0.000544,+0.1%,0.0101,1838
+ADHD-like s0.5 seed200,piqa,acc_norm,0.735038,0.735582,-0.000544,-0.1%,0.0103,1838
+ADHD-like s0.5 seed200 + PIQA LoRA,piqa,acc,0.783983,0.749728,+0.034255,+4.6%,0.0096,1838
+ADHD-like s0.5 seed200 + PIQA LoRA,piqa,acc_norm,0.790533,0.735582,+0.054951,+7.5%,0.0095,1838

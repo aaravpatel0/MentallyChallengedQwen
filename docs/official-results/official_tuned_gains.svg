@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="title desc">
+  <title id="title">Official benchmark gains from supervised LoRA tuning</title>
+  <desc id="desc">Bar chart showing OpenBookQA and PIQA official benchmark deltas over the Qwen2.5-3B-Instruct baseline.</desc>
+  <rect width="920" height="420" fill="#f8fafc"/>
+  <text x="44" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Official Benchmark Gains</text>
+  <text x="44" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#4b5563">Trait-seeded checkpoint plus supervised LoRA on official train split, evaluated with lm-evaluation-harness.</text>
+  <line x1="130" y1="320" x2="850" y2="320" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="130" y1="260" x2="850" y2="260" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="130" y1="200" x2="850" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="130" y1="140" x2="850" y2="140" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="82" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0%</text>
+  <text x="76" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">5%</text>
+  <text x="70" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">10%</text>
+  <text x="70" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">15%</text>
+  <rect x="180" y="74" width="76" height="246" rx="4" fill="#2563eb"/>
+  <rect x="282" y="158" width="76" height="162" rx="4" fill="#0f766e"/>
+  <rect x="520" y="265" width="76" height="55" rx="4" fill="#2563eb"/>
+  <rect x="622" y="230" width="76" height="90" rx="4" fill="#0f766e"/>
+  <text x="164" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">OpenBookQA</text>
+  <text x="548" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">PIQA</text>
+  <text x="185" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+20.5%</text>
+  <text x="287" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+13.5%</text>
+  <text x="529" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+4.6%</text>
+  <text x="631" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">+7.5%</text>
+  <rect x="668" y="28" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="690" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">accuracy relative gain</text>
+  <rect x="668" y="52" width="14" height="14" rx="2" fill="#0f766e"/>
+  <text x="690" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">normalized accuracy relative gain</text>
+  <text x="44" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Note: raw trait-like perturbations alone did not produce significant official wins; these bars include task-specific supervised LoRA tuning.</text>
+</svg>
