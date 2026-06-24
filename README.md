@@ -72,6 +72,26 @@ python -m cognitive_weight_lab.benchmark `
 
 Use `--suite challenge` for a slightly harder set of exact-answer tasks.
 
+## Run The Disorder-Inspired Matrix
+
+This creates one edited checkpoint per profile, then benchmarks all variants against the same base model:
+
+```powershell
+.\scripts\run_disorder_matrix.ps1
+```
+
+Current matrix profiles:
+
+- `profiles/adhd_like.yaml`: attention noise and late-layer instability.
+- `profiles/dementia_like.yaml`: stronger late-layer decay and attention dampening.
+- `profiles/depression_like.yaml`: dampened MLP pathways and mild late-layer decay.
+
+Outputs:
+
+- `results/disorder-smoke.jsonl`
+- `results/disorder-challenge.jsonl`
+- `results/disorder-summary.csv`
+
 ## Modify A Smoke-Test Model
 
 ```powershell

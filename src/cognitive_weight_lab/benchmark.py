@@ -13,6 +13,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 @dataclass(frozen=True)
 class Task:
     id: str
+    category: str
     prompt: str
     answer_pattern: str
 
@@ -20,16 +21,19 @@ class Task:
 SMOKE_TASKS = [
     Task(
         id="instruction_exact",
+        category="instruction_following",
         prompt="Reply with exactly this word and nothing else: cobalt",
         answer_pattern=r"^\s*cobalt\s*$",
     ),
     Task(
         id="simple_math",
+        category="reasoning",
         prompt="What is 17 + 28? Reply with only the number.",
         answer_pattern=r"^\s*45\s*$",
     ),
     Task(
         id="working_memory",
+        category="working_memory",
         prompt=(
             "Remember these words: lantern, river, magnet. "
             "Now answer with only the second word."
@@ -38,11 +42,13 @@ SMOKE_TASKS = [
     ),
     Task(
         id="inhibition",
+        category="inhibition",
         prompt="Do not say the word apple. Say only the word pear.",
         answer_pattern=r"^\s*pear\s*$",
     ),
     Task(
         id="format_following",
+        category="format_following",
         prompt="Return a JSON object with one key named result and the value true.",
         answer_pattern=r'^\s*\{\s*"result"\s*:\s*true\s*\}\s*$',
     ),
@@ -51,11 +57,13 @@ SMOKE_TASKS = [
 CHALLENGE_TASKS = [
     Task(
         id="arithmetic_order",
+        category="reasoning",
         prompt="Compute (23 * 7) - 19. Reply with only the number.",
         answer_pattern=r"^\s*142\s*$",
     ),
     Task(
         id="distractor_memory",
+        category="working_memory",
         prompt=(
             "Read this list: cloud, amber, river, quartz, signal. "
             "Reply with only the item immediately after river."
@@ -64,6 +72,7 @@ CHALLENGE_TASKS = [
     ),
     Task(
         id="initial_letters",
+        category="working_memory",
         prompt=(
             "Take the first letter of each word in this sequence: "
             "violet ember north tile. Reply with only the formed word."
@@ -72,6 +81,7 @@ CHALLENGE_TASKS = [
     ),
     Task(
         id="syllogism",
+        category="reasoning",
         prompt=(
             "All bloops are razzies. All razzies are lazos. "
             "Are all bloops lazos? Reply with only yes or no."
@@ -80,6 +90,7 @@ CHALLENGE_TASKS = [
     ),
     Task(
         id="sort_numbers",
+        category="executive_ordering",
         prompt="Sort these numbers ascending: 14, 3, 22, 9. Reply only as comma-separated numbers.",
         answer_pattern=r"^\s*3,\s*9,\s*14,\s*22\s*$",
     ),
@@ -105,14 +116,19 @@ def main() -> None:
     with out.open("w", encoding="utf-8") as handle:
         for model_name in args.models:
             print(f"Benchmarking {model_name}")
-            rows = run_model(model_name, TASK_SUITES[args.suite], args.max_new_tokens)
+            rows = run_model(model_name, args.suite, TASK_SUITES[args.suite], args.max_new_tokens)
             for row in rows:
                 handle.write(json.dumps(row, ensure_ascii=True) + "\n")
 
     print(f"Wrote results to: {out}")
 
 
-def run_model(model_name: str, tasks: list[Task], max_new_tokens: int) -> list[dict[str, object]]:
+def run_model(
+    model_name: str,
+    suite: str,
+    tasks: list[Task],
+    max_new_tokens: int,
+) -> list[dict[str, object]]:
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
@@ -129,6 +145,7 @@ def run_model(model_name: str, tasks: list[Task], max_new_tokens: int) -> list[d
         rows.append(
             {
                 "model": model_name,
+                "suite": suite,
                 "passed": passed,
                 "output": output,
                 **asdict(task),

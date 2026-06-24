@@ -1,0 +1,16 @@
+name: dementia_like
+description: "Dementia-inspired perturbation: stronger late-layer decay and attention dampening to probe recall and temporal/context integration."
+seed: 143
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.008
+    scale: 0.965
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.004
+    scale: 0.985
+layer_decay:
+  enabled: true
+  start_fraction: 0.30
+  final_scale: 0.91

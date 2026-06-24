@@ -1,0 +1,16 @@
+name: depression_like
+description: "Depression-inspired perturbation: dampened MLP pathways and mild late-layer decay to probe reduced initiative and reasoning throughput."
+seed: 244
+target_modules:
+  attention:
+    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+    noise_std: 0.003
+    scale: 0.99
+  mlp:
+    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    noise_std: 0.006
+    scale: 0.955
+layer_decay:
+  enabled: true
+  start_fraction: 0.60
+  final_scale: 0.965
