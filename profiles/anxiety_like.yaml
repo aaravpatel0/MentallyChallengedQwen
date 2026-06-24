@@ -1,15 +1,29 @@
 name: anxiety_like
-description: "Anxiety-inspired perturbation: mild attention jitter with conservative MLP damping to probe over-control and distractibility."
+description: "Anxiety-inspired tradeoff: threat-monitoring style attention sharpening with conservative MLP damping to probe vigilance versus over-control."
 seed: 345
+expected_strengths: ["error_detection", "detail_monitoring", "inhibition"]
+expected_tradeoffs: ["reasoning_throughput", "task_switching", "format_overconstraint"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.007
+    scale: 1.016
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
     noise_std: 0.010
-    scale: 0.985
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    scale: 0.988
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.001
+    scale: 1.008
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.003
-    scale: 0.985
+    scale: 0.978
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.002
+    scale: 0.988
 layer_decay:
   enabled: true
   start_fraction: 0.70

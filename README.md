@@ -34,9 +34,16 @@ It is small enough to download, perturb, save, and benchmark locally before movi
 The first perturbations are intentionally simple and measurable:
 
 - Gaussian noise added to selected tensors, scaled relative to each tensor's own standard deviation.
-- Attention tensor scaling.
-- MLP tensor scaling.
+- Attention tensor scaling, including separate query/key focus and value/output context paths.
+- MLP tensor scaling, including separate gate/up associative paths and down-projection consolidation paths.
+- Optional embedding, output-head, and normalization scaling for language precision or stability effects.
 - Layer-local decay, allowing later layers to be weakened more strongly than earlier layers.
+
+Profiles can include both damped and boosted weight groups. That lets an
+experiment model tradeoffs, such as stronger detail tracking with weaker
+pragmatic flexibility, or stronger associative fluency with weaker inhibition.
+The `expected_strengths` and `expected_tradeoffs` fields are hypotheses for
+benchmark analysis, not clinical claims.
 
 ## Setup
 

@@ -17,16 +17,16 @@ Sources used for grounding:
 
 | Profile | Primary Perturbation Idea | Expected Weakness Categories | Possible Preserved/Strength Categories |
 | --- | --- | --- | --- |
-| `adhd_like` | Attention jitter, late-layer instability | sustained attention, inhibition, multi-step reasoning | simple recall, flexible language |
-| `anxiety_like` | Attention jitter with conservative damping | decision tasks, distractor resistance | exact simple instruction following |
-| `autism_like` | Attention sharpening and mild rigidity | pragmatics, indirect meaning, task switching | literal format and memory tasks |
-| `dementia_like` | Memory/context decay and attention dampening | working memory, language, ordering, reasoning | very simple immediate tasks at low severity |
-| `depression_like` | MLP damping and reduced late-layer drive | effortful reasoning, multi-step tasks | exact conservative formatting |
-| `dyslexia_like` | Language-pathway noise | spelling, letter manipulation, lexical tasks | non-language reasoning and memory |
-| `insomnia_like` | Broad low-grade noise and fatigue | attention, memory, decision, problem solving | simple semantic tasks |
-| `mania_like` | MLP amplification and attention jitter | inhibition, impulsive arithmetic, distractor traps | high-recall/simple semantic tasks |
-| `ocd_like` | Low-noise over-stabilization | task switching, flexibility, indirect rules | exact formatting and rule adherence |
-| `panic_like` | Strong immediate attention jitter | inhibition, short-horizon instruction stability | easy semantic recall |
-| `ptsd_like` | Attention noise and context instability | interference control, context switching | simple memory under low interference |
-| `schizophrenia_like` | Semantic/attention noise and drift | coherence, reasoning, pragmatics | simple exact tasks at low severity |
-| `substance_impairment_like` | Broad generalized degradation | most categories, especially ordering and inhibition | occasionally simple recall |
+| `adhd_like` | Q/K attention jitter plus boosted gate/up MLP association | sustained attention, inhibition, format following | associative reasoning, task switching, language flexibility |
+| `anxiety_like` | Sharper Q/K monitoring with damped MLP throughput | reasoning throughput, task switching, overconstraint | error detection, detail monitoring, inhibition |
+| `autism_like` | Sharpened Q/K attention and norm stability with mild MLP damping | pragmatics, flexible inference | detail tracking, format following, rule consistency |
+| `dementia_like` | Context/output attention decay, late-layer decay, mild token noise | working memory, temporal ordering, context integration | simple immediate response |
+| `depression_like` | Dampened gate/up MLP with slightly stabilized attention/norms | multi-step reasoning, initiative, working memory | cautious formatting, low impulsivity |
+| `dyslexia_like` | Token/output language noise with preserved attention/semantic paths | spelling, letter order, format copying | conceptual reasoning, semantic control |
+| `insomnia_like` | Broad fatigue/noise with limited Q/K preservation | working memory, executive ordering, multi-step reasoning | simple vigilance |
+| `mania_like` | Amplified MLP and output head with attention jitter | inhibition, exact formatting, careful reasoning | verbal fluency, associative reasoning, rapid task entry |
+| `ocd_like` | Over-stabilized attention, norms, and output precision | task switching, flexibility, pragmatic inference | format following, error checking, sustained attention |
+| `panic_like` | High-salience Q/K attention with unstable V/O context | sustained attention, format following, multi-step reasoning | salient cue detection, fast binary choice |
+| `ptsd_like` | Heightened cue sensitivity with unstable context integration | context switching, working memory, pragmatics | salient cue detection, immediate inhibition |
+| `schizophrenia_like` | Associative MLP spread with unstable attention binding | reality tracking, format following, context binding | remote association, language variation |
+| `substance_impairment_like` | Broad noise with mild associative disinhibition | inhibition, working memory, format following, reasoning | associative fluency |

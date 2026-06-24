@@ -6,6 +6,11 @@ Base model:
 Qwen/Qwen2.5-3B-Instruct
 ```
 
+Note: the custom disorder-matrix results below were produced before the
+strength/tradeoff profile update that split attention, MLP, norm, embedding,
+and output-head edits into finer weight groups. Re-run the matrix before using
+those rankings for the newer profiles.
+
 Matrix run:
 
 ```powershell

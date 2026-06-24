@@ -1,15 +1,29 @@
 name: dyslexia_like
-description: "Dyslexia-inspired perturbation: MLP/language-pathway noise to probe letter-order and lexical manipulation failures."
+description: "Dyslexia-inspired tradeoff: noisier token/output language pathways with preserved reasoning pathways to probe conceptual reasoning versus orthographic manipulation."
 seed: 951
+expected_strengths: ["conceptual_reasoning", "semantic_control"]
+expected_tradeoffs: ["spelling", "letter_order", "format_copying"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
-    noise_std: 0.004
+  token_embeddings:
+    name_patterns: ["embed_tokens"]
+    noise_std: 0.006
+    scale: 0.998
+  language_head:
+    name_patterns: ["lm_head"]
+    noise_std: 0.010
     scale: 0.995
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.003
+    scale: 1.006
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.014
-    scale: 0.99
+    scale: 0.992
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.008
+    scale: 1.004
 layer_decay:
   enabled: true
   start_fraction: 0.60

@@ -1,15 +1,29 @@
 name: insomnia_like
-description: "Insomnia-inspired perturbation: broad low-grade noise and late-layer fatigue to probe reduced cognitive control."
+description: "Insomnia-inspired tradeoff: broad fatigue/noise with brief attention preservation to probe simple vigilance versus complex control."
 seed: 1052
+expected_strengths: ["simple_vigilance"]
+expected_tradeoffs: ["working_memory", "executive_ordering", "multi_step_reasoning"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
-    noise_std: 0.009
-    scale: 0.985
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.008
+    scale: 0.995
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.010
+    scale: 0.978
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.009
     scale: 0.98
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.010
+    scale: 0.975
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.004
+    scale: 0.992
 layer_decay:
   enabled: true
   start_fraction: 0.40

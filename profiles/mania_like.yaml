@@ -1,15 +1,29 @@
 name: mania_like
-description: "Mania-inspired perturbation: amplified MLP pathways with attention jitter to probe impulsive reasoning drift."
+description: "Mania-inspired tradeoff: amplified associative and output pathways to probe speed/fluency versus impulsive drift."
 seed: 648
+expected_strengths: ["verbal_fluency", "associative_reasoning", "rapid_task_entry"]
+expected_tradeoffs: ["inhibition", "exact_formatting", "careful_reasoning"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
     noise_std: 0.010
     scale: 1.01
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.012
+    scale: 1.012
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.010
+    scale: 1.045
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.012
     scale: 1.035
+  language_head:
+    name_patterns: ["lm_head"]
+    noise_std: 0.006
+    scale: 1.012
 layer_decay:
   enabled: true
   start_fraction: 0.65

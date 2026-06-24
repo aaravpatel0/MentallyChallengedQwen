@@ -1,15 +1,29 @@
 name: panic_like
-description: "Panic-inspired perturbation: strong attention jitter with light MLP damping to probe immediate instruction instability."
+description: "Panic-inspired tradeoff: high salience attention with poor stabilization to probe rapid threat-like detection versus task stability."
 seed: 1153
+expected_strengths: ["salient_cue_detection", "fast_binary_choice"]
+expected_tradeoffs: ["sustained_attention", "format_following", "multi_step_reasoning"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
-    noise_std: 0.018
-    scale: 0.965
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.019
+    scale: 1.018
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.020
+    scale: 0.958
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.004
     scale: 0.985
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.005
+    scale: 0.975
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.003
+    scale: 0.988
 layer_decay:
   enabled: true
   start_fraction: 0.70

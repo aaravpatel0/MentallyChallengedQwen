@@ -1,15 +1,29 @@
 name: ptsd_like
-description: "PTSD-inspired perturbation: attention noise plus late-layer instability to probe interference and context switching."
+description: "PTSD-inspired tradeoff: heightened cue sensitivity with unstable context integration to probe vigilance versus interference."
 seed: 547
+expected_strengths: ["salient_cue_detection", "immediate_inhibition"]
+expected_tradeoffs: ["context_switching", "working_memory", "pragmatics"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
-    noise_std: 0.014
-    scale: 0.975
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.013
+    scale: 1.012
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.016
+    scale: 0.968
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.003
+    scale: 0.99
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.005
     scale: 0.985
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.006
+    scale: 0.978
 layer_decay:
   enabled: true
   start_fraction: 0.55

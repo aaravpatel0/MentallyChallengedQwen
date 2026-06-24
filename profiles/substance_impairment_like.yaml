@@ -1,15 +1,29 @@
 name: substance_impairment_like
-description: "Substance-impairment-inspired perturbation: broad attention and MLP noise to probe generalized performance degradation."
+description: "Substance-impairment-inspired tradeoff: broad noise with mild associative disinhibition to probe fluency versus generalized control loss."
 seed: 1254
+expected_strengths: ["associative_fluency"]
+expected_tradeoffs: ["inhibition", "working_memory", "format_following", "reasoning"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
     noise_std: 0.016
     scale: 0.975
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.018
+    scale: 0.968
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.012
-    scale: 0.975
+    scale: 1.012
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.014
+    scale: 0.97
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.004
+    scale: 0.985
 layer_decay:
   enabled: true
   start_fraction: 0.45

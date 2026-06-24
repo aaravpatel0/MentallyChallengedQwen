@@ -1,13 +1,27 @@
 name: ocd_like
-description: "OCD-inspired perturbation: low noise with attention/MLP over-stabilization to probe rigidity and exactness."
+description: "OCD-inspired tradeoff: over-stabilized attention, norms, and output precision to probe exactness/checking versus flexible task switching."
 seed: 446
+expected_strengths: ["format_following", "error_checking", "sustained_attention"]
+expected_tradeoffs: ["task_switching", "flexibility", "pragmatic_inference"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
     noise_std: 0.002
-    scale: 1.015
+    scale: 1.028
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.001
+    scale: 1.014
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.0
+    scale: 1.022
+  language_head:
+    name_patterns: ["lm_head"]
+    noise_std: 0.001
+    scale: 1.006
   mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    name_patterns: ["gate_proj", "up_proj", "down_proj"]
     noise_std: 0.002
     scale: 1.005
 layer_decay:

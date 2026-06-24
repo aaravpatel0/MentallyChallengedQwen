@@ -1,15 +1,29 @@
 name: depression_like
-description: "Depression-inspired perturbation: dampened MLP pathways and mild late-layer decay to probe reduced initiative and reasoning throughput."
+description: "Depression-inspired tradeoff: dampened generative/initiative pathways with slightly stabilized deliberation to probe caution versus reduced throughput."
 seed: 244
+expected_strengths: ["cautious_formatting", "low_impulsivity"]
+expected_tradeoffs: ["multi_step_reasoning", "initiative", "working_memory"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.003
+    scale: 1.004
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
     noise_std: 0.003
     scale: 0.99
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.001
+    scale: 1.006
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.006
-    scale: 0.955
+    scale: 0.948
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.004
+    scale: 0.965
 layer_decay:
   enabled: true
   start_fraction: 0.60

@@ -1,15 +1,33 @@
 name: dementia_like
-description: "Dementia-inspired perturbation: stronger late-layer decay and attention dampening to probe recall and temporal/context integration."
+description: "Dementia-inspired tradeoff: degraded late context integration with relatively preserved immediate cue response to probe recall/ordering collapse."
 seed: 143
+expected_strengths: ["simple_immediate_response"]
+expected_tradeoffs: ["working_memory", "temporal_ordering", "context_integration"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
-    noise_std: 0.008
-    scale: 0.965
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  token_embeddings:
+    name_patterns: ["embed_tokens"]
+    noise_std: 0.003
+    scale: 0.995
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.007
+    scale: 0.975
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.010
+    scale: 0.955
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.004
     scale: 0.985
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.005
+    scale: 0.975
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.002
+    scale: 0.988
 layer_decay:
   enabled: true
   start_fraction: 0.30

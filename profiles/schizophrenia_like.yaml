@@ -1,15 +1,29 @@
 name: schizophrenia_like
-description: "Schizophrenia-inspired perturbation: stronger attention/MLP noise to probe disorganization and semantic drift."
+description: "Schizophrenia-inspired tradeoff: increased associative spread with unstable attention binding to probe unusual semantic connections versus disorganization."
 seed: 749
+expected_strengths: ["remote_association", "language_variation"]
+expected_tradeoffs: ["reality_tracking", "format_following", "context_binding"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.022
+    scale: 0.982
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
     noise_std: 0.020
     scale: 0.985
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.012
-    scale: 0.99
+    scale: 1.020
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.014
+    scale: 0.992
+  language_head:
+    name_patterns: ["lm_head"]
+    noise_std: 0.008
+    scale: 1.006
 layer_decay:
   enabled: true
   start_fraction: 0.50

@@ -26,6 +26,8 @@ class PerturbationProfile:
     name: str
     description: str
     seed: int
+    expected_strengths: tuple[str, ...]
+    expected_tradeoffs: tuple[str, ...]
     target_modules: dict[str, ModuleRule]
     layer_decay: LayerDecay
 
@@ -45,6 +47,8 @@ def load_profile(path: str | Path) -> PerturbationProfile:
         name=str(raw["name"]),
         description=str(raw.get("description", "")),
         seed=int(raw.get("seed", 0)),
+        expected_strengths=tuple(raw.get("expected_strengths", ())),
+        expected_tradeoffs=tuple(raw.get("expected_tradeoffs", ())),
         target_modules=target_modules,
         layer_decay=LayerDecay(
             enabled=bool(layer_decay_raw.get("enabled", False)),

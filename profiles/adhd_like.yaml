@@ -1,15 +1,29 @@
 name: adhd_like
-description: "Distractibility-inspired perturbation: mild attention noise and reduced late-layer stability."
+description: "ADHD-inspired tradeoff: faster associative MLP activity and occasional attention instability to probe creativity/flexibility versus sustained control."
 seed: 42
+expected_strengths: ["associative_reasoning", "task_switching", "language_flexibility"]
+expected_tradeoffs: ["sustained_attention", "inhibition", "format_following"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
-    noise_std: 0.012
-    scale: 0.985
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
+    noise_std: 0.014
+    scale: 0.982
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.010
+    scale: 0.99
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.006
-    scale: 1.0
+    scale: 1.028
+  mlp_down:
+    name_patterns: ["down_proj"]
+    noise_std: 0.006
+    scale: 1.008
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.002
+    scale: 0.992
 layer_decay:
   enabled: true
   start_fraction: 0.55

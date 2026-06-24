@@ -1,15 +1,25 @@
 name: autism_like
-description: "Autism-inspired perturbation: low-noise attention sharpening and mild MLP damping to probe literalness and rigidity."
+description: "Autism-inspired tradeoff: sharpened attention and normalization stability to probe detail accuracy/exactness versus pragmatic flexibility."
 seed: 850
+expected_strengths: ["detail_tracking", "format_following", "rule_consistency"]
+expected_tradeoffs: ["pragmatics", "flexible_inference"]
 target_modules:
-  attention:
-    name_patterns: ["attn", "attention", "q_proj", "k_proj", "v_proj", "o_proj"]
+  attention_query_key:
+    name_patterns: ["q_proj", "k_proj"]
     noise_std: 0.002
-    scale: 1.02
-  mlp:
-    name_patterns: ["mlp", "gate_proj", "up_proj", "down_proj", "fc"]
+    scale: 1.035
+  attention_value_output:
+    name_patterns: ["v_proj", "o_proj"]
+    noise_std: 0.002
+    scale: 1.015
+  mlp_gate_up:
+    name_patterns: ["gate_proj", "up_proj"]
     noise_std: 0.003
     scale: 0.985
+  layer_norms:
+    name_patterns: ["input_layernorm", "post_attention_layernorm", "model.norm"]
+    noise_std: 0.0
+    scale: 1.018
 layer_decay:
   enabled: true
   start_fraction: 0.75
