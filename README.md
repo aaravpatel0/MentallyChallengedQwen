@@ -112,6 +112,34 @@ Outputs:
 - `results/disorder-summary-s<severity>.csv`
 - `results/disorder-comparison-s<severity>.csv`
 
+## Run Standard LM Benchmarks
+
+This uses EleutherAI `lm-evaluation-harness` on CUDA:
+
+```powershell
+.\scripts\run_official_lm_eval.ps1
+```
+
+Defaults:
+
+- Model: `Qwen/Qwen2.5-3B-Instruct`
+- Tasks: `hellaswag,arc_challenge,winogrande`
+- Device: `cuda:0`
+
+The default task set is the quick full-run set that completed on an RTX 5070 Ti.
+Larger generative/math suites such as `gsm8k` and full `mmlu` should be run as
+separate jobs because they can take much longer.
+
+Useful overrides:
+
+```powershell
+$env:CWL_EVAL_MODEL = "models/qwen2.5-3b-dyslexia-like-s2_0"
+$env:CWL_EVAL_TASKS = "gsm8k,hellaswag"
+$env:CWL_EVAL_LIMIT = "100"
+$env:CWL_EVAL_OUT = "results/official-lm-eval-dyslexia"
+.\scripts\run_official_lm_eval.ps1
+```
+
 ## Modify A Smoke-Test Model
 
 ```powershell

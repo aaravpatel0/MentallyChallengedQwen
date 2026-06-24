@@ -122,3 +122,31 @@ Category wins over baseline:
 | format_following | ADHD-like, Dementia-like, Insomnia-like, PTSD-like, Schizophrenia-like, Substance-impairment-like | 2/4 | 3/4 |
 
 Interpretation: this is closer to the desired experiment. The modified models do outperform baseline in specific categories, but the wins are still fragile because the benchmark is small. The strongest next step is calibrated severity sweeps per profile, then larger task banks per target category.
+
+## Standard LM Evaluation Harness
+
+Official-style benchmark runs use EleutherAI `lm-evaluation-harness` with the
+same base model on `cuda:0`, `dtype=float16`, `batch_size=auto`, and
+`--apply_chat_template`.
+
+Run:
+
+```powershell
+$env:CWL_EVAL_TASKS = "hellaswag,arc_challenge,winogrande"
+$env:CWL_EVAL_OUT = "results/official-lm-eval-qwen25-3b-classification"
+.\scripts\run_official_lm_eval.ps1
+```
+
+Completed full-run results:
+
+| Task | Samples | Metric | Score |
+| --- | ---: | --- | ---: |
+| HellaSwag | 10,042 | acc | 0.5443 |
+| HellaSwag | 10,042 | acc_norm | 0.6432 |
+| ARC-Challenge | 1,172 | acc | 0.4275 |
+| ARC-Challenge | 1,172 | acc_norm | 0.4369 |
+| WinoGrande | 1,267 | acc | 0.6283 |
+
+Runtime note: GSM8K was attempted as a separate CUDA run, but it did not finish
+inside the command wall-clock window and did not produce a usable score artifact.
+Run it as a long dedicated job when comparing final checkpoints.
