@@ -1,0 +1,10 @@
+suite,category,model,accuracy,baseline_accuracy,delta,passed,total
+all_suites,all,models/optimized/qwen2.5-3b-adhd-like-s0_75,0.677,0.613,+0.064,21,31
+all_suites,inhibition,models/optimized/qwen2.5-3b-ocd-like-s0_75,1.000,0.750,+0.250,4,4
+all_suites,language,models/optimized/qwen2.5-3b-adhd-like-s0_75,0.667,0.333,+0.334,2,3
+all_suites,sustained_attention,models/optimized/qwen2.5-3b-adhd-like-s0_75,1.000,0.500,+0.500,2,2
+cognitive,all,models/optimized/qwen2.5-3b-adhd-like-s0_75,0.700,0.600,+0.100,7,10
+cognitive,inhibition,models/optimized/qwen2.5-3b-ocd-like-s0_75,1.000,0.500,+0.500,2,2
+cognitive,language,models/optimized/qwen2.5-3b-adhd-like-s0_75,1.000,0.000,+1.000,1,1
+traits,all,models/optimized/qwen2.5-3b-adhd-like-s0_75,0.688,0.625,+0.063,11,16
+traits,sustained_attention,models/optimized/qwen2.5-3b-adhd-like-s0_75,1.000,0.500,+0.500,2,2

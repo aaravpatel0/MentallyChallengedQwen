@@ -163,3 +163,34 @@ Completed full-run results:
 Runtime note: GSM8K was attempted as a separate CUDA run, but it did not finish
 inside the command wall-clock window and did not produce a usable score artifact.
 Run it as a long dedicated job when comparing final checkpoints.
+
+## Focused Optimization Sweep
+
+After adding layer-banded profiles, a focused sweep tested:
+
+- profiles: `dyslexia_like`, `ocd_like`, `adhd_like`
+- severities: `0.75`, `1.25`
+- suites: `traits`, `cognitive`, `challenge`
+
+Best observed category winners:
+
+| Target | Best Variant | Score | Baseline | Delta |
+| --- | --- | ---: | ---: | ---: |
+| Overall focused set | ADHD-like s0.75 | 0.677 | 0.613 | +0.064 |
+| Sustained attention | ADHD-like s0.75 | 1.000 | 0.500 | +0.500 |
+| Language | ADHD-like s0.75 | 0.667 | 0.333 | +0.334 |
+| Inhibition | OCD-like s0.75 | 1.000 | 0.750 | +0.250 |
+| Cognitive suite | ADHD-like s0.75 | 0.700 | 0.600 | +0.100 |
+
+Interpretation: `adhd_like` at severity `0.75` is the strongest current
+optimized candidate. It fixed the baseline's sustained-attention failure on
+`focus_ignore_parenthetical` and fixed the cognitive spelling reversal task,
+while preserving most baseline strengths. `ocd_like` at severity `0.75` is the
+cleanest targeted inhibition/checking candidate, fixing the negative-instruction
+task where baseline included punctuation.
+
+Committed graph artifacts for this sweep are in:
+
+```text
+docs/benchmark-graphs/optimization-focused-dyslexia-ocd-adhd/
+```

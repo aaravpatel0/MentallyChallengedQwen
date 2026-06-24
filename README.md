@@ -127,6 +127,18 @@ python scripts\generate_benchmark_graphs.py
 
 The current chart set is in `docs/benchmark-graphs/`.
 
+Run a focused optimization sweep over selected profiles and severities:
+
+```powershell
+$env:CWL_OPT_PROFILES = "profiles/dyslexia_like.yaml,profiles/ocd_like.yaml,profiles/adhd_like.yaml"
+$env:CWL_OPT_SEVERITIES = "0.75,1.25"
+$env:CWL_OPT_SUITES = "traits,cognitive,challenge"
+$env:CWL_OPT_RUN_ID = "focused-dyslexia-ocd-adhd"
+.\scripts\optimize_category_profiles.ps1
+```
+
+The current best focused candidate is `adhd_like` at severity `0.75`.
+
 ## Run Standard LM Benchmarks
 
 This uses EleutherAI `lm-evaluation-harness` on CUDA:
