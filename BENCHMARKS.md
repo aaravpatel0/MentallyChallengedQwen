@@ -164,6 +164,28 @@ Runtime note: GSM8K was attempted as a separate CUDA run, but it did not finish
 inside the command wall-clock window and did not produce a usable score artifact.
 Run it as a long dedicated job when comparing final checkpoints.
 
+### Optimized Checkpoints On Official Tasks
+
+The best custom-suite candidates were re-tested with EleutherAI
+`lm-evaluation-harness` on official tasks. These runs used the same CUDA
+settings as the baseline.
+
+| Model | Task | Metric | Score | Baseline | Delta | Read |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| ADHD-like s0.75 | ARC-Challenge | acc | 0.4232 | 0.4275 | -0.0043 | no win |
+| ADHD-like s0.75 | ARC-Challenge | acc_norm | 0.4403 | 0.4369 | +0.0034 | tiny, within stderr |
+| ADHD-like s0.75 | WinoGrande | acc | 0.6314 | 0.6283 | +0.0031 | tiny, within stderr |
+| OCD-like s0.75 | ARC-Challenge | acc | 0.4189 | 0.4275 | -0.0086 | worse |
+| OCD-like s0.75 | ARC-Challenge | acc_norm | 0.4309 | 0.4369 | -0.0060 | worse |
+| OCD-like s0.75 | WinoGrande | acc | 0.6235 | 0.6283 | -0.0047 | worse |
+
+Official-benchmark interpretation: the current optimized profiles show
+interesting custom-suite category wins, but they have not yet produced a
+meaningful official-benchmark improvement. ADHD-like s0.75 has very small
+positive deltas on ARC normalized accuracy and WinoGrande, but both are far
+smaller than the reported standard errors. Treat those as ties/noise, not real
+outperformance.
+
 ## Focused Optimization Sweep
 
 After adding layer-banded profiles, a focused sweep tested:
