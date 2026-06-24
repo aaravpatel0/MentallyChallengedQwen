@@ -23,6 +23,7 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 
 - `openbookqa_lora_results.csv`
 - `piqa_lora_results.csv`
+- `arc_challenge_lora_results.csv`
 - `official_tuned_gains.svg`
 
 Matrix run:
@@ -236,6 +237,22 @@ The normalized-accuracy gain is much larger than the reported standard errors
 for the baseline and tuned checkpoint. Again, this should be described as
 trait-seeded supervised optimization rather than a pure disorder-like weight
 perturbation result.
+
+The third tuned run targeted ARC-Challenge, using the same ADHD-like seed
+checkpoint and a compact q/v LoRA adapter trained on the official
+ARC-Challenge training split.
+
+Official ARC-Challenge validation result:
+
+| Model | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ADHD-like s0.5 seed200 + ARC-Challenge LoRA | acc | 0.5700 | 0.4275 | +0.1425 | +33.3% |
+| ADHD-like s0.5 seed200 + ARC-Challenge LoRA | acc_norm | 0.5546 | 0.4369 | +0.1177 | +27.0% |
+
+Interpretation: ARC-Challenge is the strongest official result so far. The
+absolute gain is many times larger than the reported standard errors. As with
+OpenBookQA and PIQA, the result is task-specific supervised tuning seeded from
+the perturbed checkpoint, not evidence that the perturbation alone is better.
 
 ## Focused Optimization Sweep
 

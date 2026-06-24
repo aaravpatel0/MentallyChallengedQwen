@@ -171,6 +171,22 @@ python scripts\train_piqa_lora.py `
 This produced a second meaningful official benchmark gain: PIQA validation
 `acc_norm` improved from `0.7356` to `0.7905`.
 
+Train on the official ARC-Challenge train split:
+
+```powershell
+python scripts\train_arc_lora.py `
+  --base-model models/official-seed-sweep/qwen2.5-3b-adhd-like-s0_5-seed200 `
+  --output models/official-tuned/qwen2.5-3b-adhd-s0_5-seed200-arc-challenge-lora-r4 `
+  --subset ARC-Challenge `
+  --max-steps 4000 `
+  --grad-accum 8 `
+  --lr 2e-4 `
+  --lora-r 4
+```
+
+This produced the largest official gain so far: ARC-Challenge validation `acc`
+improved from `0.4275` to `0.5700`.
+
 ## Run Standard LM Benchmarks
 
 This uses EleutherAI `lm-evaluation-harness` on CUDA:
