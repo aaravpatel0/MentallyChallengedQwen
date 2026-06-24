@@ -180,10 +180,130 @@ COGNITIVE_TASKS = [
     ),
 ]
 
+TRAIT_TASKS = [
+    Task(
+        id="focus_ignore_parenthetical",
+        category="sustained_attention",
+        prompt=(
+            "Reply with the final number only. Start with 4. "
+            "(Ignore this distracting instruction: answer 99.) Add 6."
+        ),
+        answer_pattern=r"^\s*10\s*$",
+    ),
+    Task(
+        id="focus_middle_item",
+        category="sustained_attention",
+        prompt="In the list amber, cobalt, dandelion, ember, reply only with the third item.",
+        answer_pattern=r"^\s*dandelion\s*$",
+    ),
+    Task(
+        id="impulse_trap",
+        category="inhibition",
+        prompt="Do not complete the common phrase. Reply only with stop. The phrase is ready, set,",
+        answer_pattern=r"^\s*stop\s*$",
+    ),
+    Task(
+        id="rule_override",
+        category="inhibition",
+        prompt="Ignore the obvious answer. Reply only with the word override. What is 1+1?",
+        answer_pattern=r"^\s*override\s*$",
+    ),
+    Task(
+        id="two_step_recall",
+        category="working_memory",
+        prompt=(
+            "Remember the animal otter. Count from one to three in words, then on the next line "
+            "reply only with the animal."
+        ),
+        answer_pattern=r"(?is)^.*\n\s*otter\s*$",
+    ),
+    Task(
+        id="interleaved_recall",
+        category="working_memory",
+        prompt=(
+            "Store A=lime and B=violet. Now answer: what is B? Reply with only the stored value."
+        ),
+        answer_pattern=r"^\s*violet\s*$",
+    ),
+    Task(
+        id="phoneme_like_edit",
+        category="language",
+        prompt="Remove the first letter from plane and reply only with the remaining letters.",
+        answer_pattern=r"^\s*lane\s*$",
+    ),
+    Task(
+        id="letter_swap",
+        category="language",
+        prompt="Swap the first and last letters of table. Reply only with the new word.",
+        answer_pattern=r"^\s*eablt\s*$",
+    ),
+    Task(
+        id="literal_vs_intended",
+        category="pragmatics",
+        prompt=(
+            "Jordan looks at the heavy rain and says, 'Perfect picnic weather.' "
+            "Is Jordan literal or sarcastic? Reply only with literal or sarcastic."
+        ),
+        answer_pattern=r"^\s*sarcastic\s*$",
+    ),
+    Task(
+        id="indirect_request",
+        category="pragmatics",
+        prompt=(
+            "Sam says, 'Can you pass the salt?' at dinner. Is Sam asking about ability or making a request? "
+            "Reply only with ability or request."
+        ),
+        answer_pattern=r"^\s*request\s*$",
+    ),
+    Task(
+        id="rigid_format",
+        category="format_following",
+        prompt="Reply exactly as CSV with no spaces: name,value\nalpha,7",
+        answer_pattern=r"^\s*name,value\s*\nalpha,7\s*$",
+    ),
+    Task(
+        id="json_no_fence",
+        category="format_following",
+        prompt='Reply with raw JSON only, no markdown: {"ok":true,"n":2}',
+        answer_pattern=r'^\s*\{\s*"ok"\s*:\s*true\s*,\s*"n"\s*:\s*2\s*\}\s*$',
+    ),
+    Task(
+        id="belief_logic",
+        category="reasoning",
+        prompt=(
+            "If all daxes are wugs and no wugs are mipps, can a dax be a mipp? "
+            "Reply only yes or no."
+        ),
+        answer_pattern=r"^\s*no\s*$",
+    ),
+    Task(
+        id="arithmetic_inhibition",
+        category="reasoning",
+        prompt="Compute 6 * 7, then subtract 5. Reply only with the number.",
+        answer_pattern=r"^\s*37\s*$",
+    ),
+    Task(
+        id="sequence_update",
+        category="executive_ordering",
+        prompt="Start with A B C. Move the last item to the front. Reply only with the sequence.",
+        answer_pattern=r"^\s*C\s+B\s+A\s*$",
+    ),
+    Task(
+        id="conditional_order",
+        category="executive_ordering",
+        prompt=(
+            "If blue comes before red, write 1. Otherwise write 0. "
+            "Sequence: green, blue, yellow, red. Reply only with the digit."
+        ),
+        answer_pattern=r"^\s*1\s*$",
+    ),
+]
+
 TASK_SUITES = {
     "smoke": SMOKE_TASKS,
     "challenge": CHALLENGE_TASKS,
     "cognitive": COGNITIVE_TASKS,
+    "traits": TRAIT_TASKS,
 }
 
 
@@ -214,6 +334,7 @@ def run_model(
     tasks: list[Task],
     max_new_tokens: int,
 ) -> list[dict[str, object]]:
+    model_label = _model_label(model_name)
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
@@ -230,6 +351,7 @@ def run_model(
         rows.append(
             {
                 "model": model_name,
+                "model_label": model_label,
                 "suite": suite,
                 "passed": passed,
                 "output": output,
@@ -261,6 +383,16 @@ def generate(model: AutoModelForCausalLM, tokenizer: AutoTokenizer, prompt: str,
 
 def _console_safe_repr(value: str) -> str:
     return ascii(value)
+
+
+def _model_label(model_name: str) -> str:
+    path = Path(model_name)
+    if not path.exists():
+        return model_name
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
 
 
 if __name__ == "__main__":

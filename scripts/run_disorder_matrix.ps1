@@ -26,7 +26,7 @@ foreach ($Profile in $Profiles) {
 $ModelArgs = @($BaseModel) + ($Profiles | ForEach-Object { $_.Output })
 $ResultFiles = @()
 
-foreach ($Suite in @("smoke", "challenge", "cognitive")) {
+foreach ($Suite in @("smoke", "challenge", "cognitive", "traits")) {
   $Out = "results/disorder-$Suite-s$($Severity.Replace('.', '_')).jsonl"
   $ResultFiles += $Out
   python -m cognitive_weight_lab.benchmark `
@@ -39,3 +39,7 @@ foreach ($Suite in @("smoke", "challenge", "cognitive")) {
 python -m cognitive_weight_lab.summarize `
   --inputs $ResultFiles `
   --out "results/disorder-summary-s$($Severity.Replace('.', '_')).csv"
+
+python -m cognitive_weight_lab.compare `
+  --summary "results/disorder-summary-s$($Severity.Replace('.', '_')).csv" `
+  --out "results/disorder-comparison-s$($Severity.Replace('.', '_')).csv"

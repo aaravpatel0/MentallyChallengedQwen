@@ -50,10 +50,11 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 def _summarize(rows: list[dict[str, Any]]) -> list[dict[str, object]]:
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
-        groups[(row["model"], "all_suites", "all")].append(row)
-        groups[(row["model"], "all_suites", row.get("category", "unknown"))].append(row)
-        groups[(row["model"], row.get("suite", "unknown"), "all")].append(row)
-        groups[(row["model"], row.get("suite", "unknown"), row.get("category", "unknown"))].append(row)
+        model = _canonical_model(row.get("model_label", row["model"]))
+        groups[(model, "all_suites", "all")].append(row)
+        groups[(model, "all_suites", row.get("category", "unknown"))].append(row)
+        groups[(model, row.get("suite", "unknown"), "all")].append(row)
+        groups[(model, row.get("suite", "unknown"), row.get("category", "unknown"))].append(row)
 
     summary_rows: list[dict[str, object]] = []
     for (model, suite, category), group_rows in sorted(groups.items()):
@@ -70,6 +71,16 @@ def _summarize(rows: list[dict[str, Any]]) -> list[dict[str, object]]:
             }
         )
     return summary_rows
+
+
+def _canonical_model(model: str) -> str:
+    path = Path(model)
+    if not path.exists():
+        return model.replace("\\", "/")
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
 
 
 if __name__ == "__main__":

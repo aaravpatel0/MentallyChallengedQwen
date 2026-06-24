@@ -88,3 +88,37 @@ Suite winners:
 - `smoke`: most variants tie at `4/5`; dementia-like and substance-impairment-like lag.
 - `challenge`: many variants tie baseline at `3/5`; ADHD-like, OCD-like, dementia-like, and mania-like lag.
 - `cognitive`: ADHD-like and dyslexia-like lead at `7/10`; baseline, anxiety-like, and autism-like score `6/10`.
+
+### Trait Suite Added
+
+The `traits` suite adds 16 tasks spread across sustained attention, inhibition, working memory, language manipulation, pragmatics, strict formatting, reasoning, and executive ordering.
+
+Clean combined ranking across all four suites (`smoke`, `challenge`, `cognitive`, `traits`) at severity `2.0`:
+
+| Rank | Variant | Score |
+| ---: | --- | ---: |
+| 1 | Schizophrenia-like | 24/36 |
+| 1 | Dyslexia-like | 24/36 |
+| 3 | Baseline | 23/36 |
+| 3 | ADHD-like | 23/36 |
+| 3 | Autism-like | 23/36 |
+| 6 | Anxiety-like | 22/36 |
+| 6 | OCD-like | 22/36 |
+| 6 | PTSD-like | 22/36 |
+| 9 | Depression-like | 21/36 |
+| 9 | Panic-like | 21/36 |
+| 11 | Insomnia-like | 19/36 |
+| 11 | Mania-like | 19/36 |
+| 13 | Substance-impairment-like | 18/36 |
+| 14 | Dementia-like | 12/36 |
+
+Category wins over baseline:
+
+| Category | Winning Variants | Baseline | Winner Score |
+| --- | --- | ---: | ---: |
+| sustained_attention | Mania-like, OCD-like | 1/2 | 2/2 |
+| reasoning | Panic-like, Schizophrenia-like | 2/4 | 3/4 |
+| language | ADHD-like, Anxiety-like, Depression-like, Dyslexia-like, PTSD-like, Schizophrenia-like | 1/3 | 2/3 |
+| format_following | ADHD-like, Dementia-like, Insomnia-like, PTSD-like, Schizophrenia-like, Substance-impairment-like | 2/4 | 3/4 |
+
+Interpretation: this is closer to the desired experiment. The modified models do outperform baseline in specific categories, but the wins are still fragile because the benchmark is small. The strongest next step is calibrated severity sweeps per profile, then larger task banks per target category.

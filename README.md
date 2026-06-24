@@ -108,7 +108,9 @@ Outputs:
 - `results/disorder-smoke-s<severity>.jsonl`
 - `results/disorder-challenge-s<severity>.jsonl`
 - `results/disorder-cognitive-s<severity>.jsonl`
+- `results/disorder-traits-s<severity>.jsonl`
 - `results/disorder-summary-s<severity>.csv`
+- `results/disorder-comparison-s<severity>.csv`
 
 ## Modify A Smoke-Test Model
 
