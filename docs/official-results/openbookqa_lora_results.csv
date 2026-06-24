@@ -1,0 +1,5 @@
+model,task,metric,score,baseline,delta,relative_delta,stderr,n
+Qwen/Qwen2.5-3B-Instruct,openbookqa,acc,0.332,0.332,+0.000,+0.0%,0.0211,500
+Qwen/Qwen2.5-3B-Instruct,openbookqa,acc_norm,0.446,0.446,+0.000,+0.0%,0.0223,500
+ADHD-like s0.5 seed200 + OpenBookQA LoRA,openbookqa,acc,0.400,0.332,+0.068,+20.5%,0.0219,500
+ADHD-like s0.5 seed200 + OpenBookQA LoRA,openbookqa,acc_norm,0.506,0.446,+0.060,+13.5%,0.0224,500

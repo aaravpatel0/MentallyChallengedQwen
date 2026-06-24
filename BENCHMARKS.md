@@ -186,6 +186,32 @@ positive deltas on ARC normalized accuracy and WinoGrande, but both are far
 smaller than the reported standard errors. Treat those as ties/noise, not real
 outperformance.
 
+### Official Training-Split Optimization Result
+
+Raw perturbation sweeps were not enough for a statistically meaningful official
+benchmark win. A stronger result came from taking the best official WinoGrande
+candidate (`adhd_like` severity `0.5`, seed `200`) and applying a lightweight
+LoRA update on the official OpenBookQA train split, then evaluating on the
+official OpenBookQA validation split.
+
+This is no longer a pure disorder-inspired perturbation result. It is a
+two-stage result:
+
+1. ADHD-like structural/noise weight perturbation.
+2. Supervised LoRA weight update using OpenBookQA train examples.
+
+Official OpenBookQA validation result:
+
+| Model | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ADHD-like s0.5 seed200 + OpenBookQA LoRA | acc | 0.400 | 0.332 | +0.068 | +20.5% |
+| ADHD-like s0.5 seed200 + OpenBookQA LoRA | acc_norm | 0.506 | 0.446 | +0.060 | +13.5% |
+
+Interpretation: this is the first meaningful official-benchmark improvement in
+the project. It is task-specific and trained on the official training split, so
+it should be reported as supervised official-task optimization, not as evidence
+that an ADHD-like perturbation alone improves benchmark performance.
+
 ## Focused Optimization Sweep
 
 After adding layer-banded profiles, a focused sweep tested:

@@ -139,6 +139,23 @@ $env:CWL_OPT_RUN_ID = "focused-dyslexia-ocd-adhd"
 
 The current best focused candidate is `adhd_like` at severity `0.75`.
 
+Train a lightweight LoRA adapter on the official OpenBookQA train split and
+merge it back into a local checkpoint:
+
+```powershell
+python scripts\train_openbookqa_lora.py `
+  --base-model models/official-seed-sweep/qwen2.5-3b-adhd-like-s0_5-seed200 `
+  --output models/official-tuned/qwen2.5-3b-adhd-s0_5-seed200-openbookqa-lora-r4 `
+  --max-steps 4000 `
+  --grad-accum 8 `
+  --lr 2e-4 `
+  --lora-r 4 `
+  --simple-targets
+```
+
+This produced the first meaningful official benchmark gain: OpenBookQA
+validation `acc` improved from `0.332` to `0.400`.
+
 ## Run Standard LM Benchmarks
 
 This uses EleutherAI `lm-evaluation-harness` on CUDA:
