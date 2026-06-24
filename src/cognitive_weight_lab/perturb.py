@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from cognitive_weight_lab.profiles import load_profile
+from cognitive_weight_lab.profiles import load_profile, scale_profile
 from cognitive_weight_lab.weight_edit import apply_weight_profile
 
 
@@ -15,11 +15,12 @@ def main() -> None:
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--profile", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--severity", type=float, default=1.0)
     parser.add_argument("--dtype", choices=["auto", "float16", "bfloat16", "float32"], default="auto")
     args = parser.parse_args()
 
     dtype = _resolve_dtype(args.dtype)
-    profile = load_profile(args.profile)
+    profile = scale_profile(load_profile(args.profile), args.severity)
 
     print(f"Loading model: {args.model}")
     model = AutoModelForCausalLM.from_pretrained(

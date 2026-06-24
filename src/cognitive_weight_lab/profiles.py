@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -50,5 +50,27 @@ def load_profile(path: str | Path) -> PerturbationProfile:
             enabled=bool(layer_decay_raw.get("enabled", False)),
             start_fraction=float(layer_decay_raw.get("start_fraction", 1.0)),
             final_scale=float(layer_decay_raw.get("final_scale", 1.0)),
+        ),
+    )
+
+
+def scale_profile(profile: PerturbationProfile, severity: float) -> PerturbationProfile:
+    if severity <= 0:
+        raise ValueError("severity must be greater than 0")
+
+    return replace(
+        profile,
+        name=f"{profile.name}_severity_{severity:g}",
+        target_modules={
+            key: replace(
+                rule,
+                noise_std=rule.noise_std * severity,
+                scale=1.0 + (rule.scale - 1.0) * severity,
+            )
+            for key, rule in profile.target_modules.items()
+        },
+        layer_decay=replace(
+            profile.layer_decay,
+            final_scale=1.0 + (profile.layer_decay.final_scale - 1.0) * severity,
         ),
     )

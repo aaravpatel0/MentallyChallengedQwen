@@ -17,7 +17,7 @@ class Task:
     answer_pattern: str
 
 
-TASKS = [
+SMOKE_TASKS = [
     Task(
         id="instruction_exact",
         prompt="Reply with exactly this word and nothing else: cobalt",
@@ -48,10 +48,53 @@ TASKS = [
     ),
 ]
 
+CHALLENGE_TASKS = [
+    Task(
+        id="arithmetic_order",
+        prompt="Compute (23 * 7) - 19. Reply with only the number.",
+        answer_pattern=r"^\s*142\s*$",
+    ),
+    Task(
+        id="distractor_memory",
+        prompt=(
+            "Read this list: cloud, amber, river, quartz, signal. "
+            "Reply with only the item immediately after river."
+        ),
+        answer_pattern=r"^\s*quartz\s*$",
+    ),
+    Task(
+        id="initial_letters",
+        prompt=(
+            "Take the first letter of each word in this sequence: "
+            "violet ember north tile. Reply with only the formed word."
+        ),
+        answer_pattern=r"^\s*vent\s*$",
+    ),
+    Task(
+        id="syllogism",
+        prompt=(
+            "All bloops are razzies. All razzies are lazos. "
+            "Are all bloops lazos? Reply with only yes or no."
+        ),
+        answer_pattern=r"^\s*yes\s*$",
+    ),
+    Task(
+        id="sort_numbers",
+        prompt="Sort these numbers ascending: 14, 3, 22, 9. Reply only as comma-separated numbers.",
+        answer_pattern=r"^\s*3,\s*9,\s*14,\s*22\s*$",
+    ),
+]
+
+TASK_SUITES = {
+    "smoke": SMOKE_TASKS,
+    "challenge": CHALLENGE_TASKS,
+}
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run a small smoke benchmark.")
     parser.add_argument("--models", nargs="+", required=True)
+    parser.add_argument("--suite", choices=sorted(TASK_SUITES), default="smoke")
     parser.add_argument("--out", default="results/smoke.jsonl")
     parser.add_argument("--max-new-tokens", type=int, default=48)
     args = parser.parse_args()
@@ -62,14 +105,14 @@ def main() -> None:
     with out.open("w", encoding="utf-8") as handle:
         for model_name in args.models:
             print(f"Benchmarking {model_name}")
-            rows = run_model(model_name, args.max_new_tokens)
+            rows = run_model(model_name, TASK_SUITES[args.suite], args.max_new_tokens)
             for row in rows:
                 handle.write(json.dumps(row, ensure_ascii=True) + "\n")
 
     print(f"Wrote results to: {out}")
 
 
-def run_model(model_name: str, max_new_tokens: int) -> list[dict[str, object]]:
+def run_model(model_name: str, tasks: list[Task], max_new_tokens: int) -> list[dict[str, object]]:
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
@@ -80,7 +123,7 @@ def run_model(model_name: str, max_new_tokens: int) -> list[dict[str, object]]:
     model.eval()
 
     rows: list[dict[str, object]] = []
-    for task in TASKS:
+    for task in tasks:
         output = generate(model, tokenizer, task.prompt, max_new_tokens)
         passed = bool(re.search(task.answer_pattern, output.strip(), flags=re.IGNORECASE))
         rows.append(

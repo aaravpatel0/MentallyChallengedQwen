@@ -4,7 +4,17 @@ Experimental tooling for applying controlled weight perturbations to local/open 
 
 This project does **not** claim that a model has ADHD, dementia, depression, or any human condition. The profiles here are engineering abstractions: reproducible changes to model weights and inference behavior that are inspired by cognitive-affective phenomena such as memory decay, distractibility, reduced initiative, or executive-control degradation.
 
-## First Target Model
+## Recommended Target Model
+
+For real experiments on a 16 GB GPU, start with:
+
+```text
+Qwen/Qwen2.5-3B-Instruct
+```
+
+It is strong enough to show interesting behavior shifts, but still small enough to run and save locally on the target machine. Use the smaller starter model when you want fast smoke tests. A larger next target is `Qwen/Qwen3-4B-Instruct-2507`, but the 3B model is the better first serious benchmark because the checkpoint is smaller and easier to iterate on.
+
+## Small Smoke-Test Model
 
 The default starter model is:
 
@@ -39,7 +49,30 @@ python -m pip install -e .
 
 If you have an NVIDIA GPU, install the PyTorch build appropriate for your CUDA version from the official PyTorch instructions before installing this project.
 
-## Modify A Model
+## Modify The Recommended Model
+
+```powershell
+python -m cognitive_weight_lab.perturb `
+  --model Qwen/Qwen2.5-3B-Instruct `
+  --profile profiles/adhd_like.yaml `
+  --severity 1.0 `
+  --output models/qwen2.5-3b-adhd-like
+```
+
+Use `--severity` to scale the profile up or down. For example, `--severity 3.0` triples the noise and scaling deviation from the original profile.
+
+## Benchmark The Recommended Model
+
+```powershell
+python -m cognitive_weight_lab.benchmark `
+  --models Qwen/Qwen2.5-3B-Instruct models/qwen2.5-3b-adhd-like `
+  --suite smoke `
+  --out results/qwen2.5-3b-smoke.jsonl
+```
+
+Use `--suite challenge` for a slightly harder set of exact-answer tasks.
+
+## Modify A Smoke-Test Model
 
 ```powershell
 python -m cognitive_weight_lab.perturb `
@@ -48,7 +81,7 @@ python -m cognitive_weight_lab.perturb `
   --output models/qwen-0.5b-adhd-like
 ```
 
-## Benchmark Baseline vs Modified
+## Benchmark Smoke-Test Baseline vs Modified
 
 ```powershell
 python -m cognitive_weight_lab.benchmark `
