@@ -23,7 +23,7 @@ It is small enough to download, perturb, save, and benchmark locally before movi
 
 The first perturbations are intentionally simple and measurable:
 
-- Gaussian noise added to selected tensors.
+- Gaussian noise added to selected tensors, scaled relative to each tensor's own standard deviation.
 - Attention tensor scaling.
 - MLP tensor scaling.
 - Layer-local decay, allowing later layers to be weakened more strongly than earlier layers.

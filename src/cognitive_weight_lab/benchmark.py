@@ -91,7 +91,7 @@ def run_model(model_name: str, max_new_tokens: int) -> list[dict[str, object]]:
                 **asdict(task),
             }
         )
-        print(f"  {task.id}: {'pass' if passed else 'fail'} -> {output!r}")
+        print(f"  {task.id}: {'pass' if passed else 'fail'} -> {_console_safe_repr(output)}")
     return rows
 
 
@@ -112,6 +112,10 @@ def generate(model: AutoModelForCausalLM, tokenizer: AutoTokenizer, prompt: str,
         )
     new_tokens = generated[0, inputs["input_ids"].shape[-1] :]
     return tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+
+
+def _console_safe_repr(value: str) -> str:
+    return ascii(value)
 
 
 if __name__ == "__main__":

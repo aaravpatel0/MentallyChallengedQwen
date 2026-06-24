@@ -51,13 +51,14 @@ def apply_weight_profile(model: torch.nn.Module, profile: PerturbationProfile) -
 
             tensor.mul_(effective_scale)
             if noise_std:
+                tensor_std = tensor.detach().float().std().clamp_min(1e-8).item()
                 noise = torch.randn(
                     tensor.shape,
                     generator=generator,
                     dtype=torch.float32,
                     device="cpu",
                 ).to(device=tensor.device, dtype=tensor.dtype)
-                tensor.add_(noise, alpha=noise_std)
+                tensor.add_(noise, alpha=noise_std * tensor_std)
 
             stats.tensors_edited += 1
             stats.parameters_edited += tensor.numel()
