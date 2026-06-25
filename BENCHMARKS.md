@@ -33,6 +33,8 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `qwen_mania_severity_sweep.svg`
 - `qwen_base_lora_controls.csv`
 - `qwen_base_lora_controls.svg`
+- `qwen_arc_optimization_attempts.csv`
+- `qwen_arc_optimization_attempts.svg`
 - `qwen_trait_skill_winners.svg`
 - `deepseek_1_5b_gains.svg`
 - `deepseek_1_5b_category_sweep.svg`
@@ -333,18 +335,24 @@ but those edges are much smaller than the gain over the untouched baseline. The
 clearest remaining trait edges are OpenBookQA normalized accuracy (`+0.0100`)
 and ARC raw accuracy (`+0.0068`).
 
-Two extra ARC hyperparameter attempts did not improve the ADHD-like raw winner:
+Four extra ARC optimization attempts did not improve the ADHD-like raw winner:
 
 | Variant | ARC acc | ARC acc_norm | Read |
 | --- | ---: | ---: | --- |
 | ADHD-like s0.5 seed200 + ARC LoRA r4, lr 2e-4 | 0.5700 | 0.5546 | current raw ARC winner |
 | ADHD-like s0.5 seed200 + ARC LoRA r8, lr 2e-4 | 0.5563 | 0.5614 | more capacity hurt raw accuracy |
 | ADHD-like s0.5 seed200 + ARC LoRA r4, lr 1e-4 | 0.5410 | 0.5478 | lower LR underfit or drifted worse |
+| ADHD-like s0.5 seed200 + ARC LoRA all modules | 0.5324 | 0.5597 | broader q/k/v/o/MLP adapter hurt raw accuracy |
+| ADHD-like s0.5 seed201 + ARC LoRA r4, lr 2e-4 | 0.5529 | 0.5563 | second ADHD-like seed did not replicate seed200 |
 
-Practical conclusion: for this setup, simple ARC knobs are saturated. Future
-work should compare repeated base-LoRA and trait-LoRA seeds, then try better
-training objectives or data mixtures rather than increasing perturbation
-severity, LoRA rank, or just lowering the learning rate.
+Practical conclusion: for this setup, simple ARC knobs are saturated. The
+full-module adapter had 7.48M trainable parameters and still lost raw accuracy,
+so "more editable weights" was not the missing ingredient. Seed201 also landed
+below seed200, meaning the ADHD-like ARC raw win should be treated as a
+best-seed result until repeated-seed distributions are run. Future work should
+compare repeated base-LoRA and trait-LoRA seeds, then try better training
+objectives or data mixtures rather than increasing perturbation severity, LoRA
+rank, or only lowering the learning rate.
 
 Reproduce or expand this matrix with:
 

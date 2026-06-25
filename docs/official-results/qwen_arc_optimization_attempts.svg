@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen ARC optimization attempts</title>
+  <desc id="desc">Official ARC-Challenge accuracy and normalized accuracy for ADHD-like Qwen LoRA optimization attempts.</desc>
+  <rect width="980" height="520" fill="#f8fafc"/>
+  <text x="42" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Qwen ARC Optimization Attempts</text>
+  <text x="42" y="73" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Official lm-evaluation-harness ARC-Challenge validation scores. Higher is better.</text>
+  <line x1="250" y1="400" x2="925" y2="400" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="250" y1="330" x2="925" y2="330" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="250" y1="260" x2="925" y2="260" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="250" y1="190" x2="925" y2="190" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="250" y1="120" x2="925" y2="120" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="214" y="405" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0.50</text>
+  <text x="214" y="335" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0.53</text>
+  <text x="214" y="265" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0.56</text>
+  <text x="214" y="195" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0.59</text>
+  <text x="214" y="125" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0.62</text>
+  <circle cx="738" cy="42" r="6" fill="#2563eb"/>
+  <text x="752" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">acc</text>
+  <circle cx="800" cy="42" r="6" fill="#f97316"/>
+  <text x="814" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">acc_norm</text>
+
+  <text x="42" y="151" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">seed200 q/v r4 lr2e-4</text>
+  <rect x="250" y="136" width="533" height="18" rx="3" fill="#2563eb"/>
+  <rect x="250" y="161" width="498" height="18" rx="3" fill="#f97316"/>
+  <text x="793" y="151" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5700</text>
+  <text x="758" y="176" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5546</text>
+
+  <text x="42" y="215" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">seed200 q/v r8 lr2e-4</text>
+  <rect x="250" y="200" width="501" height="18" rx="3" fill="#2563eb"/>
+  <rect x="250" y="225" width="514" height="18" rx="3" fill="#f97316"/>
+  <text x="761" y="215" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5563</text>
+  <text x="774" y="240" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5614</text>
+
+  <text x="42" y="279" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">seed200 q/v r4 lr1e-4</text>
+  <rect x="250" y="264" width="465" height="18" rx="3" fill="#2563eb"/>
+  <rect x="250" y="289" width="482" height="18" rx="3" fill="#f97316"/>
+  <text x="725" y="279" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5410</text>
+  <text x="742" y="304" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5478</text>
+
+  <text x="42" y="343" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">seed200 all modules r4</text>
+  <rect x="250" y="328" width="445" height="18" rx="3" fill="#2563eb"/>
+  <rect x="250" y="353" width="510" height="18" rx="3" fill="#f97316"/>
+  <text x="705" y="343" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5324</text>
+  <text x="770" y="368" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5597</text>
+
+  <text x="42" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">seed201 q/v r4 lr2e-4</text>
+  <rect x="250" y="392" width="493" height="18" rx="3" fill="#2563eb"/>
+  <rect x="250" y="417" width="501" height="18" rx="3" fill="#f97316"/>
+  <text x="753" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5529</text>
+  <text x="761" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a">0.5563</text>
+
+  <text x="42" y="476" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Result: extra capacity and a second ADHD-like seed did not beat the seed200 q/v LoRA raw-accuracy winner.</text>
+</svg>

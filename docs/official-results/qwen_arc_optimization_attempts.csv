@@ -1,0 +1,6 @@
+variant,arc_acc,arc_acc_norm,read
+ADHD-like s0.5 seed200 q/v LoRA r4 lr2e-4,0.569966,0.554608,current raw ARC winner
+ADHD-like s0.5 seed200 q/v LoRA r8 lr2e-4,0.556314,0.561433,more rank improved normalized accuracy but hurt raw accuracy
+ADHD-like s0.5 seed200 q/v LoRA r4 lr1e-4,0.540956,0.547782,lower learning rate underperformed
+ADHD-like s0.5 seed200 all-module LoRA r4 lr2e-4,0.532423,0.559727,broader adapter hurt raw accuracy
+ADHD-like s0.5 seed201 q/v LoRA r4 lr2e-4,0.552901,0.556314,second seed did not replicate the seed200 raw win

@@ -51,9 +51,12 @@ category ordering:
 
 ![Qwen base LoRA controls](docs/official-results/qwen_base_lora_controls.svg)
 
-Two simple ARC improvement attempts did not beat the current ADHD-like winner:
-LoRA rank `8` reduced raw ARC accuracy to `0.5563`, and lowering the learning
-rate to `1e-4` reduced it to `0.5410`.
+Four ARC improvement attempts did not beat the current ADHD-like winner: LoRA
+rank `8` reduced raw ARC accuracy to `0.5563`, lowering the learning rate to
+`1e-4` reduced it to `0.5410`, expanding the adapter to all attention/MLP
+projections fell to `0.5324`, and a second ADHD-like seed landed at `0.5529`.
+
+![Qwen ARC optimization attempts](docs/official-results/qwen_arc_optimization_attempts.svg)
 
 The latest refinement tried to push the strongest ARC confidence profile harder:
 mania-like `s0.25`, `s0.5`, and `s0.75` were all trained with the same
@@ -159,6 +162,8 @@ cache/
 - [`docs/official-results/qwen_trait_skill_winners.svg`](docs/official-results/qwen_trait_skill_winners.svg)
 - [`docs/official-results/qwen_base_lora_controls.csv`](docs/official-results/qwen_base_lora_controls.csv)
 - [`docs/official-results/qwen_base_lora_controls.svg`](docs/official-results/qwen_base_lora_controls.svg)
+- [`docs/official-results/qwen_arc_optimization_attempts.csv`](docs/official-results/qwen_arc_optimization_attempts.csv)
+- [`docs/official-results/qwen_arc_optimization_attempts.svg`](docs/official-results/qwen_arc_optimization_attempts.svg)
 - [`docs/official-results/qwen_arc_trait_refinement.svg`](docs/official-results/qwen_arc_trait_refinement.svg)
 - [`docs/official-results/qwen_mania_severity_sweep.csv`](docs/official-results/qwen_mania_severity_sweep.csv)
 - [`docs/official-results/qwen_mania_severity_sweep.svg`](docs/official-results/qwen_mania_severity_sweep.svg)

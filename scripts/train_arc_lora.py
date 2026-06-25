@@ -23,6 +23,7 @@ def main() -> None:
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--max-length", type=int, default=192)
     parser.add_argument("--lora-r", type=int, default=4)
+    parser.add_argument("--target-modules", choices=["qv", "all"], default="qv")
     args = parser.parse_args()
 
     random.seed(args.seed)
@@ -39,6 +40,9 @@ def main() -> None:
         trust_remote_code=True,
     )
     model.config.use_cache = False
+    if args.target_modules == "all":
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
 
     lora = LoraConfig(
         r=args.lora_r,
@@ -46,7 +50,7 @@ def main() -> None:
         lora_dropout=0.05,
         bias="none",
         task_type="CAUSAL_LM",
-        target_modules=["q_proj", "v_proj"],
+        target_modules=_target_modules(args.target_modules),
     )
     model = get_peft_model(model, lora)
     model.print_trainable_parameters()
@@ -116,6 +120,20 @@ def _chat_prompt(tokenizer: AutoTokenizer, question: str) -> str:
     if hasattr(tokenizer, "apply_chat_template"):
         return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     return question
+
+
+def _target_modules(mode: str) -> list[str]:
+    if mode == "qv":
+        return ["q_proj", "v_proj"]
+    return [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+    ]
 
 
 if __name__ == "__main__":

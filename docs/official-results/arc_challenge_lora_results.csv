@@ -9,6 +9,10 @@ ADHD-like s0.5 seed200 + ARC-Challenge LoRA r8,arc_challenge,acc,0.556314,0.4274
 ADHD-like s0.5 seed200 + ARC-Challenge LoRA r8,arc_challenge,acc_norm,0.561433,0.436860,+0.124573,+28.5%,0.0145,1172
 ADHD-like s0.5 seed200 + ARC-Challenge LoRA lr1e-4,arc_challenge,acc,0.540956,0.427474,+0.113482,+26.5%,0.0146,1172
 ADHD-like s0.5 seed200 + ARC-Challenge LoRA lr1e-4,arc_challenge,acc_norm,0.547782,0.436860,+0.110922,+25.4%,0.0145,1172
+ADHD-like s0.5 seed200 + ARC-Challenge LoRA all modules,arc_challenge,acc,0.532423,0.427474,+0.104949,+24.6%,0.0146,1172
+ADHD-like s0.5 seed200 + ARC-Challenge LoRA all modules,arc_challenge,acc_norm,0.559727,0.436860,+0.122867,+28.1%,0.0145,1172
+ADHD-like s0.5 seed201 + ARC-Challenge LoRA,arc_challenge,acc,0.552901,0.427474,+0.125427,+29.3%,0.0145,1172
+ADHD-like s0.5 seed201 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.556314,0.436860,+0.119454,+27.3%,0.0145,1172
 Autism-like s0.5 seed850 + ARC-Challenge LoRA,arc_challenge,acc,0.553754,0.427474,+0.126280,+29.5%,0.0145,1172
 Autism-like s0.5 seed850 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.546928,0.436860,+0.110068,+25.2%,0.0145,1172
 OCD-like s0.5 seed446 + ARC-Challenge LoRA,arc_challenge,acc,0.556314,0.427474,+0.128840,+30.1%,0.0145,1172
