@@ -7,3 +7,9 @@ Autism-like s0.5 seed850 + ARC-Challenge LoRA,arc_challenge,acc,0.553754,0.42747
 Autism-like s0.5 seed850 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.546928,0.436860,+0.110068,+25.2%,0.0145,1172
 OCD-like s0.5 seed446 + ARC-Challenge LoRA,arc_challenge,acc,0.556314,0.427474,+0.128840,+30.1%,0.0145,1172
 OCD-like s0.5 seed446 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.558874,0.436860,+0.122014,+27.9%,0.0145,1172
+Anxiety-like s0.5 seed337 + ARC-Challenge LoRA,arc_challenge,acc,0.552901,0.427474,+0.125427,+29.3%,0.0145,1172
+Anxiety-like s0.5 seed337 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.558874,0.436860,+0.122014,+27.9%,0.0145,1172
+Dyslexia-like s0.5 seed951 + ARC-Challenge LoRA,arc_challenge,acc,0.552901,0.427474,+0.125427,+29.3%,0.0145,1172
+Dyslexia-like s0.5 seed951 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.556314,0.436860,+0.119454,+27.3%,0.0145,1172
+Mania-like s0.5 seed763 + ARC-Challenge LoRA,arc_challenge,acc,0.559727,0.427474,+0.132253,+30.9%,0.0145,1172
+Mania-like s0.5 seed763 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.571672,0.436860,+0.134812,+30.9%,0.0145,1172

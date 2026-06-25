@@ -28,8 +28,16 @@ winning ARC-Challenge, HellaSwag normalized accuracy, and WinoGrande among the
 tested DeepSeek checkpoints.
 
 The main experimental line remains Qwen2.5-3B. Current Qwen trait-seed ARC
-results show ADHD-like as the best raw-accuracy seed and OCD-like as the best
+results show ADHD-like as the best raw-accuracy seed and mania-like as the best
 normalized-accuracy seed after the same official ARC-Challenge LoRA refinement.
+
+Run the reproducible Qwen trait-refinement matrix with:
+
+```powershell
+$env:CWL_QWEN_TRAIT_PROFILES = "adhd_like,autism_like,ocd_like,anxiety_like,dyslexia_like,mania_like"
+$env:CWL_QWEN_TRAIT_TASKS = "arc_challenge"
+.\scripts\run_qwen_trait_refinement_matrix.ps1
+```
 
 ## Small Smoke-Test Model
 

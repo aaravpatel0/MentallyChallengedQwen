@@ -263,10 +263,13 @@ the perturbed checkpoint, not evidence that the perturbation alone is better.
 
 To keep the main experiment on `Qwen/Qwen2.5-3B-Instruct`, two additional
 disability-inspired trait seeds were tested with the same ARC-Challenge LoRA
-recipe:
+recipe. A later batch added anxiety-like, dyslexia-like, and mania-like seeds.
 
 - `autism_like` s0.5 seed850: sharpened attention/detail tracking hypothesis.
 - `ocd_like` s0.5 seed446: over-stabilized checking/exactness hypothesis.
+- `anxiety_like` s0.5 seed337: monitoring/error-avoidance hypothesis.
+- `dyslexia_like` s0.5 seed951: semantic reasoning with noisier surface-form paths.
+- `mania_like` s0.5 seed763: amplified associative fluency hypothesis.
 
 Official ARC-Challenge validation comparison:
 
@@ -278,11 +281,27 @@ Official ARC-Challenge validation comparison:
 | Autism-like s0.5 seed850 + ARC LoRA | acc_norm | 0.5469 | 0.4369 | +0.1101 | +25.2% |
 | OCD-like s0.5 seed446 + ARC LoRA | acc | 0.5563 | 0.4275 | +0.1288 | +30.1% |
 | OCD-like s0.5 seed446 + ARC LoRA | acc_norm | 0.5589 | 0.4369 | +0.1220 | +27.9% |
+| Anxiety-like s0.5 seed337 + ARC LoRA | acc | 0.5529 | 0.4275 | +0.1254 | +29.3% |
+| Anxiety-like s0.5 seed337 + ARC LoRA | acc_norm | 0.5589 | 0.4369 | +0.1220 | +27.9% |
+| Dyslexia-like s0.5 seed951 + ARC LoRA | acc | 0.5529 | 0.4275 | +0.1254 | +29.3% |
+| Dyslexia-like s0.5 seed951 + ARC LoRA | acc_norm | 0.5563 | 0.4369 | +0.1195 | +27.3% |
+| Mania-like s0.5 seed763 + ARC LoRA | acc | 0.5597 | 0.4275 | +0.1323 | +30.9% |
+| Mania-like s0.5 seed763 + ARC LoRA | acc_norm | 0.5717 | 0.4369 | +0.1348 | +30.9% |
 
 Interpretation: ADHD-like remains the best Qwen trait seed for raw
-ARC-Challenge accuracy, while OCD-like now has the best normalized accuracy.
-That suggests two different useful trait directions: ADHD-like for answer-hit
-rate, and OCD-like for stronger likelihood separation among answer choices.
+ARC-Challenge accuracy, while mania-like is now the best normalized-accuracy
+seed. This suggests two different useful trait directions: ADHD-like for
+answer-hit rate, and mania-like for stronger likelihood separation among answer
+choices. OCD-like and anxiety-like form the next tier for normalized accuracy,
+consistent with the monitoring/checking hypothesis.
+
+Reproduce or expand this matrix with:
+
+```powershell
+$env:CWL_QWEN_TRAIT_PROFILES = "adhd_like,autism_like,ocd_like,anxiety_like,dyslexia_like,mania_like"
+$env:CWL_QWEN_TRAIT_TASKS = "arc_challenge"
+.\scripts\run_qwen_trait_refinement_matrix.ps1
+```
 
 ### Second Model: DeepSeek R1 Distill Qwen 1.5B
 
