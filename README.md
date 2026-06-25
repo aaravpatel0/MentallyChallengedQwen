@@ -30,6 +30,10 @@ tested DeepSeek checkpoints.
 The main experimental line remains Qwen2.5-3B. Current Qwen trait-seed ARC
 results show ADHD-like as the best raw-accuracy seed and mania-like as the best
 normalized-accuracy seed after the same official ARC-Challenge LoRA refinement.
+Expanded official-task runs now show different trait winners by skill:
+ADHD-like for ARC raw science reasoning, mania-like for ARC normalized
+confidence, OCD-like for PIQA raw physical commonsense, autism-like for PIQA
+normalized confidence, and autism/OCD-like for OpenBookQA science QA.
 
 Run the reproducible Qwen trait-refinement matrix with:
 

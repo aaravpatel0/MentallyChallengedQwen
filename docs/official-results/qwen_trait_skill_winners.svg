@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen trait skill winners across official benchmarks</title>
+  <desc id="desc">Bar chart showing the best relative gain by official skill benchmark for Qwen trait-seeded LoRA checkpoints.</desc>
+  <rect width="980" height="430" fill="#f8fafc"/>
+  <text x="42" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">Qwen Trait Skill Winners</text>
+  <text x="42" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Best relative gains over Qwen2.5-3B-Instruct baseline after disorder-inspired s0.5 seed plus official-task LoRA.</text>
+  <line x1="128" y1="330" x2="920" y2="330" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="128" y1="270" x2="920" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="128" y1="210" x2="920" y2="210" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="128" y1="150" x2="920" y2="150" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="128" y1="90" x2="920" y2="90" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0%</text>
+  <text x="79" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">10%</text>
+  <text x="79" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">20%</text>
+  <text x="79" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">30%</text>
+  <text x="79" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">40%</text>
+  <rect x="168" y="130" width="78" height="200" rx="4" fill="#2563eb"/>
+  <rect x="294" y="145" width="78" height="185" rx="4" fill="#7c3aed"/>
+  <rect x="420" y="301" width="78" height="29" rx="4" fill="#0f766e"/>
+  <rect x="546" y="283" width="78" height="47" rx="4" fill="#0891b2"/>
+  <rect x="672" y="182" width="78" height="148" rx="4" fill="#dc2626"/>
+  <rect x="798" y="233" width="78" height="97" rx="4" fill="#ea580c"/>
+  <text x="168" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">ADHD +33.3%</text>
+  <text x="294" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Mania +30.9%</text>
+  <text x="420" y="291" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">OCD +4.9%</text>
+  <text x="546" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Autism +7.8%</text>
+  <text x="672" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Aut/OCD +24.7%</text>
+  <text x="798" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">OCD +16.1%</text>
+  <text x="158" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">ARC acc</text>
+  <text x="279" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">ARC norm</text>
+  <text x="414" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">PIQA acc</text>
+  <text x="532" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">PIQA norm</text>
+  <text x="656" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">OBQA acc</text>
+  <text x="781" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">OBQA norm</text>
+  <text x="42" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Official lm-evaluation-harness tasks. Results are task-specific supervised tuning gains; profile names are engineering labels, not clinical claims.</text>
+</svg>

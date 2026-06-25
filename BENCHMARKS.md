@@ -24,10 +24,12 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `openbookqa_lora_results.csv`
 - `piqa_lora_results.csv`
 - `arc_challenge_lora_results.csv`
+- `qwen_trait_skill_winners.csv`
 - `deepseek_1_5b_lora_results.csv`
 - `deepseek_1_5b_category_sweep.csv`
 - `official_tuned_gains.svg`
 - `qwen_arc_trait_refinement.svg`
+- `qwen_trait_skill_winners.svg`
 - `deepseek_1_5b_gains.svg`
 - `deepseek_1_5b_category_sweep.svg`
 
@@ -302,6 +304,29 @@ $env:CWL_QWEN_TRAIT_PROFILES = "adhd_like,autism_like,ocd_like,anxiety_like,dysl
 $env:CWL_QWEN_TRAIT_TASKS = "arc_challenge"
 .\scripts\run_qwen_trait_refinement_matrix.ps1
 ```
+
+### Qwen Skill Winners Across Official Tasks
+
+The matrix was expanded beyond ARC-Challenge to PIQA and OpenBookQA. These
+tasks probe different skills: ARC-Challenge for science/pattern reasoning,
+PIQA for physical commonsense, and OpenBookQA for open-book-style science QA.
+
+Current best Qwen trait seed by official skill:
+
+| Skill | Task | Metric | Best Trait Seed | Score | Baseline | Delta | Relative |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| Science/pattern reasoning | ARC-Challenge | acc | ADHD-like | 0.5700 | 0.4275 | +0.1425 | +33.3% |
+| Science/pattern confidence | ARC-Challenge | acc_norm | Mania-like | 0.5717 | 0.4369 | +0.1348 | +30.9% |
+| Physical commonsense | PIQA | acc | OCD-like | 0.7862 | 0.7497 | +0.0365 | +4.9% |
+| Physical commonsense confidence | PIQA | acc_norm | Autism-like | 0.7933 | 0.7356 | +0.0577 | +7.8% |
+| Open-book science QA | OpenBookQA | acc | Autism-like / OCD-like | 0.4140 | 0.3320 | +0.0820 | +24.7% |
+| Open-book science confidence | OpenBookQA | acc_norm | OCD-like | 0.5180 | 0.4460 | +0.0720 | +16.1% |
+
+Interpretation: the traits are not all doing the same thing. ADHD-like remains
+the best raw ARC answer-rate seed; mania-like is strongest when normalized
+ARC likelihood matters; OCD-like is strongest on PIQA raw accuracy and
+OpenBookQA normalized accuracy; autism-like is strongest on PIQA normalized
+accuracy and ties OCD-like on OpenBookQA raw accuracy.
 
 ### Second Model: DeepSeek R1 Distill Qwen 1.5B
 

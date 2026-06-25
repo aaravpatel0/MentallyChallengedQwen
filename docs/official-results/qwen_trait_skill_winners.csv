@@ -1,0 +1,7 @@
+skill,official_task,metric,best_trait,score,baseline,delta,relative_delta,interpretation
+science_pattern_reasoning,arc_challenge,acc,ADHD-like s0.5 + ARC-Challenge LoRA,0.5700,0.4275,+0.1425,+33.3%,Best raw answer hit-rate on ARC-Challenge
+science_pattern_reasoning_confidence,arc_challenge,acc_norm,Mania-like s0.5 + ARC-Challenge LoRA,0.5717,0.4369,+0.1348,+30.9%,Best normalized likelihood separation on ARC-Challenge
+physical_commonsense,piqa,acc,OCD-like s0.5 + PIQA LoRA,0.7862,0.7497,+0.0365,+4.9%,Best raw physical commonsense answer rate
+physical_commonsense_confidence,piqa,acc_norm,Autism-like s0.5 + PIQA LoRA,0.7933,0.7356,+0.0577,+7.8%,Best normalized physical commonsense confidence
+open_book_science_qa,openbookqa,acc,Autism-like/OCD-like s0.5 + OpenBookQA LoRA,0.4140,0.3320,+0.0820,+24.7%,Best raw OpenBookQA science QA tie
+open_book_science_qa_confidence,openbookqa,acc_norm,OCD-like s0.5 + OpenBookQA LoRA,0.5180,0.4460,+0.0720,+16.1%,Best normalized OpenBookQA confidence

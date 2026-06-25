@@ -3,3 +3,13 @@ Qwen/Qwen2.5-3B-Instruct,openbookqa,acc,0.332,0.332,+0.000,+0.0%,0.0211,500
 Qwen/Qwen2.5-3B-Instruct,openbookqa,acc_norm,0.446,0.446,+0.000,+0.0%,0.0223,500
 ADHD-like s0.5 seed200 + OpenBookQA LoRA,openbookqa,acc,0.400,0.332,+0.068,+20.5%,0.0219,500
 ADHD-like s0.5 seed200 + OpenBookQA LoRA,openbookqa,acc_norm,0.506,0.446,+0.060,+13.5%,0.0224,500
+Autism-like s0.5 + OpenBookQA LoRA,openbookqa,acc,0.414,0.332,+0.082,+24.7%,0.0220,500
+Autism-like s0.5 + OpenBookQA LoRA,openbookqa,acc_norm,0.516,0.446,+0.070,+15.7%,0.0224,500
+OCD-like s0.5 + OpenBookQA LoRA,openbookqa,acc,0.414,0.332,+0.082,+24.7%,0.0220,500
+OCD-like s0.5 + OpenBookQA LoRA,openbookqa,acc_norm,0.518,0.446,+0.072,+16.1%,0.0224,500
+Anxiety-like s0.5 + OpenBookQA LoRA,openbookqa,acc,0.402,0.332,+0.070,+21.1%,0.0219,500
+Anxiety-like s0.5 + OpenBookQA LoRA,openbookqa,acc_norm,0.506,0.446,+0.060,+13.5%,0.0224,500
+Dyslexia-like s0.5 + OpenBookQA LoRA,openbookqa,acc,0.408,0.332,+0.076,+22.9%,0.0220,500
+Dyslexia-like s0.5 + OpenBookQA LoRA,openbookqa,acc_norm,0.512,0.446,+0.066,+14.8%,0.0224,500
+Mania-like s0.5 + OpenBookQA LoRA,openbookqa,acc,0.400,0.332,+0.068,+20.5%,0.0219,500
+Mania-like s0.5 + OpenBookQA LoRA,openbookqa,acc_norm,0.510,0.446,+0.064,+14.3%,0.0224,500
