@@ -1,4 +1,4 @@
-# Cognitive Weight Lab
+# MentallyChallenged Qwen
 
 Controlled experiments for editing local LLM weights with disorder-inspired trait profiles, then measuring where each variant improves or fails on official benchmarks.
 
