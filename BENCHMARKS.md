@@ -31,6 +31,8 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `qwen_arc_trait_refinement.svg`
 - `qwen_mania_severity_sweep.csv`
 - `qwen_mania_severity_sweep.svg`
+- `qwen_base_lora_controls.csv`
+- `qwen_base_lora_controls.svg`
 - `qwen_trait_skill_winners.svg`
 - `deepseek_1_5b_gains.svg`
 - `deepseek_1_5b_category_sweep.svg`
@@ -308,6 +310,41 @@ slightly improves mania raw ARC accuracy (`0.5657` vs `0.5597`) but does not
 beat the ADHD-like raw-accuracy winner (`0.5700`). Increasing severity to
 `0.75` hurts normalized accuracy (`0.5222`). The current sweet spot for
 mania-like ARC confidence remains `s0.5`.
+
+### Qwen Base-LoRA Controls And ARC Hyperparameter Attempts
+
+The next fairness check trained the unmodified Qwen base model with the same
+task-specific LoRA recipes used by the trait-seeded checkpoints. This separates
+the effect of the supervised adapter from the effect of the disorder-inspired
+weight seed.
+
+| Skill | Task | Metric | Best Trait Seed | Trait Score | Base-LoRA Control | Trait Edge |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Science/pattern reasoning | ARC-Challenge | acc | ADHD-like | 0.5700 | 0.5631 | +0.0068 |
+| Science/pattern confidence | ARC-Challenge | acc_norm | Mania-like | 0.5717 | 0.5717 | +0.0000 |
+| Physical commonsense | PIQA | acc | OCD-like | 0.7862 | 0.7840 | +0.0022 |
+| Physical commonsense confidence | PIQA | acc_norm | Autism-like | 0.7933 | 0.7911 | +0.0022 |
+| Open-book science QA | OpenBookQA | acc | Autism-like / OCD-like | 0.4140 | 0.4080 | +0.0060 |
+| Open-book science confidence | OpenBookQA | acc_norm | OCD-like | 0.5180 | 0.5080 | +0.0100 |
+
+Interpretation: the large official benchmark gains are mostly produced by the
+task-specific LoRA training. The trait seeds still retain narrow category leads,
+but those edges are much smaller than the gain over the untouched baseline. The
+clearest remaining trait edges are OpenBookQA normalized accuracy (`+0.0100`)
+and ARC raw accuracy (`+0.0068`).
+
+Two extra ARC hyperparameter attempts did not improve the ADHD-like raw winner:
+
+| Variant | ARC acc | ARC acc_norm | Read |
+| --- | ---: | ---: | --- |
+| ADHD-like s0.5 seed200 + ARC LoRA r4, lr 2e-4 | 0.5700 | 0.5546 | current raw ARC winner |
+| ADHD-like s0.5 seed200 + ARC LoRA r8, lr 2e-4 | 0.5563 | 0.5614 | more capacity hurt raw accuracy |
+| ADHD-like s0.5 seed200 + ARC LoRA r4, lr 1e-4 | 0.5410 | 0.5478 | lower LR underfit or drifted worse |
+
+Practical conclusion: for this setup, simple ARC knobs are saturated. Future
+work should compare repeated base-LoRA and trait-LoRA seeds, then try better
+training objectives or data mixtures rather than increasing perturbation
+severity, LoRA rank, or just lowering the learning rate.
 
 Reproduce or expand this matrix with:
 

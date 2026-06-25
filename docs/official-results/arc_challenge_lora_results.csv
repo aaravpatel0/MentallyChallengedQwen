@@ -1,8 +1,14 @@
 model,task,metric,score,baseline,delta,relative_delta,stderr,n
 Qwen/Qwen2.5-3B-Instruct,arc_challenge,acc,0.427474,0.427474,+0.000000,+0.0%,0.0145,1172
 Qwen/Qwen2.5-3B-Instruct,arc_challenge,acc_norm,0.436860,0.436860,+0.000000,+0.0%,0.0145,1172
+Qwen base + ARC-Challenge LoRA,arc_challenge,acc,0.563140,0.427474,+0.135666,+31.7%,0.0145,1172
+Qwen base + ARC-Challenge LoRA,arc_challenge,acc_norm,0.571672,0.436860,+0.134812,+30.9%,0.0145,1172
 ADHD-like s0.5 seed200 + ARC-Challenge LoRA,arc_challenge,acc,0.569966,0.427474,+0.142492,+33.3%,0.0145,1172
 ADHD-like s0.5 seed200 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.554608,0.436860,+0.117747,+27.0%,0.0145,1172
+ADHD-like s0.5 seed200 + ARC-Challenge LoRA r8,arc_challenge,acc,0.556314,0.427474,+0.128840,+30.1%,0.0145,1172
+ADHD-like s0.5 seed200 + ARC-Challenge LoRA r8,arc_challenge,acc_norm,0.561433,0.436860,+0.124573,+28.5%,0.0145,1172
+ADHD-like s0.5 seed200 + ARC-Challenge LoRA lr1e-4,arc_challenge,acc,0.540956,0.427474,+0.113482,+26.5%,0.0146,1172
+ADHD-like s0.5 seed200 + ARC-Challenge LoRA lr1e-4,arc_challenge,acc_norm,0.547782,0.436860,+0.110922,+25.4%,0.0145,1172
 Autism-like s0.5 seed850 + ARC-Challenge LoRA,arc_challenge,acc,0.553754,0.427474,+0.126280,+29.5%,0.0145,1172
 Autism-like s0.5 seed850 + ARC-Challenge LoRA,arc_challenge,acc_norm,0.546928,0.436860,+0.110068,+25.2%,0.0145,1172
 OCD-like s0.5 seed446 + ARC-Challenge LoRA,arc_challenge,acc,0.556314,0.427474,+0.128840,+30.1%,0.0145,1172

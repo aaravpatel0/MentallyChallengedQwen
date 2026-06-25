@@ -1,0 +1,7 @@
+skill,task,metric,best_trait_seed,best_trait_score,base_lora_score,trait_edge,trait_edge_relative,baseline_score
+science_pattern_reasoning,arc_challenge,acc,ADHD-like s0.5 + ARC LoRA,0.569966,0.563140,+0.006826,+1.2%,0.427474
+science_pattern_confidence,arc_challenge,acc_norm,Mania-like s0.5 + ARC LoRA,0.571672,0.571672,+0.000000,+0.0%,0.436860
+physical_commonsense,piqa,acc,OCD-like s0.5 + PIQA LoRA,0.786181,0.784004,+0.002177,+0.3%,0.749728
+physical_commonsense_confidence,piqa,acc_norm,Autism-like s0.5 + PIQA LoRA,0.793254,0.791077,+0.002177,+0.3%,0.735582
+open_book_science_qa,openbookqa,acc,Autism-like/OCD-like s0.5 + OpenBookQA LoRA,0.414000,0.408000,+0.006000,+1.5%,0.332000
+open_book_science_confidence,openbookqa,acc_norm,OCD-like s0.5 + OpenBookQA LoRA,0.518000,0.508000,+0.010000,+2.0%,0.446000

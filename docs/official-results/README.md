@@ -20,12 +20,19 @@ Source table: [`arc_challenge_lora_results.csv`](arc_challenge_lora_results.csv)
 
 Source table: [`qwen_mania_severity_sweep.csv`](qwen_mania_severity_sweep.csv)
 
+## Base-LoRA Controls
+
+![Qwen base-LoRA controls](qwen_base_lora_controls.svg)
+
+Source table: [`qwen_base_lora_controls.csv`](qwen_base_lora_controls.csv)
+
 ## Task Tables
 
 - [`piqa_lora_results.csv`](piqa_lora_results.csv)
 - [`openbookqa_lora_results.csv`](openbookqa_lora_results.csv)
 - [`arc_challenge_lora_results.csv`](arc_challenge_lora_results.csv)
 - [`qwen_mania_severity_sweep.csv`](qwen_mania_severity_sweep.csv)
+- [`qwen_base_lora_controls.csv`](qwen_base_lora_controls.csv)
 
 ## Interpretation
 

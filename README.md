@@ -34,6 +34,27 @@ That split is the core finding: different trait profiles specialize in different
 
 ![Qwen ARC trait refinement](docs/official-results/qwen_arc_trait_refinement.svg)
 
+## Fair Base-LoRA Controls
+
+The latest check trained the unmodified Qwen base model with the same LoRA
+recipes. That control explains most of the large gains, but not all of the
+category ordering:
+
+| Category | Best trait seed | Trait score | Base-LoRA control | Trait edge |
+| --- | --- | ---: | ---: | ---: |
+| ARC raw accuracy | ADHD-like | 0.5700 | 0.5631 | +0.0068 |
+| ARC normalized accuracy | Mania-like | 0.5717 | 0.5717 | +0.0000 |
+| PIQA raw accuracy | OCD-like | 0.7862 | 0.7840 | +0.0022 |
+| PIQA normalized accuracy | Autism-like | 0.7933 | 0.7911 | +0.0022 |
+| OpenBookQA raw accuracy | Autism-like / OCD-like | 0.4140 | 0.4080 | +0.0060 |
+| OpenBookQA normalized accuracy | OCD-like | 0.5180 | 0.5080 | +0.0100 |
+
+![Qwen base LoRA controls](docs/official-results/qwen_base_lora_controls.svg)
+
+Two simple ARC improvement attempts did not beat the current ADHD-like winner:
+LoRA rank `8` reduced raw ARC accuracy to `0.5563`, and lowering the learning
+rate to `1e-4` reduced it to `0.5410`.
+
 The latest refinement tried to push the strongest ARC confidence profile harder:
 mania-like `s0.25`, `s0.5`, and `s0.75` were all trained with the same
 ARC-Challenge LoRA recipe. The result was a real sweet spot rather than a
@@ -136,6 +157,8 @@ cache/
 
 - [`docs/official-results/qwen_trait_skill_winners.csv`](docs/official-results/qwen_trait_skill_winners.csv)
 - [`docs/official-results/qwen_trait_skill_winners.svg`](docs/official-results/qwen_trait_skill_winners.svg)
+- [`docs/official-results/qwen_base_lora_controls.csv`](docs/official-results/qwen_base_lora_controls.csv)
+- [`docs/official-results/qwen_base_lora_controls.svg`](docs/official-results/qwen_base_lora_controls.svg)
 - [`docs/official-results/qwen_arc_trait_refinement.svg`](docs/official-results/qwen_arc_trait_refinement.svg)
 - [`docs/official-results/qwen_mania_severity_sweep.csv`](docs/official-results/qwen_mania_severity_sweep.csv)
 - [`docs/official-results/qwen_mania_severity_sweep.svg`](docs/official-results/qwen_mania_severity_sweep.svg)
