@@ -29,6 +29,8 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `deepseek_1_5b_category_sweep.csv`
 - `official_tuned_gains.svg`
 - `qwen_arc_trait_refinement.svg`
+- `qwen_mania_severity_sweep.csv`
+- `qwen_mania_severity_sweep.svg`
 - `qwen_trait_skill_winners.svg`
 - `deepseek_1_5b_gains.svg`
 - `deepseek_1_5b_category_sweep.svg`
@@ -289,13 +291,23 @@ Official ARC-Challenge validation comparison:
 | Dyslexia-like s0.5 seed951 + ARC LoRA | acc_norm | 0.5563 | 0.4369 | +0.1195 | +27.3% |
 | Mania-like s0.5 seed763 + ARC LoRA | acc | 0.5597 | 0.4275 | +0.1323 | +30.9% |
 | Mania-like s0.5 seed763 + ARC LoRA | acc_norm | 0.5717 | 0.4369 | +0.1348 | +30.9% |
+| Mania-like s0.25 seed763 + ARC LoRA | acc | 0.5657 | 0.4275 | +0.1382 | +32.3% |
+| Mania-like s0.25 seed763 + ARC LoRA | acc_norm | 0.5597 | 0.4369 | +0.1229 | +28.1% |
+| Mania-like s0.75 seed763 + ARC LoRA | acc | 0.5563 | 0.4275 | +0.1288 | +30.1% |
+| Mania-like s0.75 seed763 + ARC LoRA | acc_norm | 0.5222 | 0.4369 | +0.0853 | +19.5% |
 
 Interpretation: ADHD-like remains the best Qwen trait seed for raw
-ARC-Challenge accuracy, while mania-like is now the best normalized-accuracy
+ARC-Challenge accuracy, while mania-like s0.5 is now the best normalized-accuracy
 seed. This suggests two different useful trait directions: ADHD-like for
 answer-hit rate, and mania-like for stronger likelihood separation among answer
 choices. OCD-like and anxiety-like form the next tier for normalized accuracy,
 consistent with the monitoring/checking hypothesis.
+
+Focused mania severity sweep: reducing mania-like severity from `0.5` to `0.25`
+slightly improves mania raw ARC accuracy (`0.5657` vs `0.5597`) but does not
+beat the ADHD-like raw-accuracy winner (`0.5700`). Increasing severity to
+`0.75` hurts normalized accuracy (`0.5222`). The current sweet spot for
+mania-like ARC confidence remains `s0.5`.
 
 Reproduce or expand this matrix with:
 

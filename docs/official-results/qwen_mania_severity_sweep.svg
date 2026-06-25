@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="490" y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#18202f">Qwen Mania-Like ARC Severity Sweep</text>
+<text x="490" y="66" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#536074">Official ARC-Challenge validation; higher is better</text>
+<line x1="140" y1="330" x2="900" y2="330" stroke="#d8dee9" stroke-width="2"/>
+<line x1="140" y1="270" x2="900" y2="270" stroke="#edf2f7" stroke-width="1"/>
+<line x1="140" y1="210" x2="900" y2="210" stroke="#edf2f7" stroke-width="1"/>
+<line x1="140" y1="150" x2="900" y2="150" stroke="#edf2f7" stroke-width="1"/>
+<text x="118" y="335" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#536074">0.50</text>
+<text x="118" y="275" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#536074">0.53</text>
+<text x="118" y="215" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#536074">0.56</text>
+<text x="118" y="155" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#536074">0.59</text>
+<text x="140" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#536074">baseline</text>
+<text x="330" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#536074">s0.25</text>
+<text x="520" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#536074">s0.5</text>
+<text x="710" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#536074">s0.75</text>
+<polyline points="140,329.8 330,198.6 520,204.6 710,211.4" fill="none" stroke="#2563eb" stroke-width="4"/>
+<polyline points="140,326.3 330,204.5 520,180.6 710,279.6" fill="none" stroke="#059669" stroke-width="4"/>
+<circle cx="140" cy="329.8" r="5" fill="#2563eb"/>
+<circle cx="330" cy="198.6" r="6" fill="#2563eb"/>
+<circle cx="520" cy="204.6" r="6" fill="#2563eb"/>
+<circle cx="710" cy="211.4" r="6" fill="#2563eb"/>
+<circle cx="140" cy="326.3" r="5" fill="#059669"/>
+<circle cx="330" cy="204.5" r="6" fill="#059669"/>
+<circle cx="520" cy="180.6" r="7" fill="#059669"/>
+<circle cx="710" cy="279.6" r="6" fill="#059669"/>
+<rect x="770" y="105" width="150" height="72" rx="6" fill="#f8fafc" stroke="#d8dee9"/>
+<line x1="790" y1="130" x2="830" y2="130" stroke="#2563eb" stroke-width="4"/>
+<text x="842" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18202f">acc</text>
+<line x1="790" y1="155" x2="830" y2="155" stroke="#059669" stroke-width="4"/>
+<text x="842" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18202f">acc_norm</text>
+<text x="330" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563eb">0.5657</text>
+<text x="520" y="171" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#059669">0.5717</text>
+<text x="490" y="402" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#536074">s0.25 slightly improves mania raw accuracy; s0.5 remains the normalized-accuracy sweet spot.</text>
+</svg>

@@ -1,297 +1,162 @@
 # Cognitive Weight Lab
 
-Experimental tooling for applying controlled weight perturbations to local/open language models and measuring how those edits change task performance.
+Controlled experiments for editing local LLM weights with disorder-inspired trait profiles, then measuring where each variant improves or fails on official benchmarks.
 
-This project does **not** claim that a model has ADHD, dementia, depression, or any human condition. The profiles here are engineering abstractions: reproducible changes to model weights and inference behavior that are inspired by cognitive-affective phenomena such as memory decay, distractibility, reduced initiative, or executive-control degradation.
+> Important: this project does **not** claim that a model has ADHD, autism, OCD, mania, dementia, depression, or any human condition. The profile names are engineering shorthand for reproducible weight perturbations inspired by cognitive traits such as distractibility, detail focus, associative fluency, memory decay, over-stabilized checking, or reduced initiative.
 
-## Recommended Target Model
+![Qwen trait skill winners](docs/official-results/qwen_trait_skill_winners.svg)
 
-For real experiments on a 16 GB GPU, start with:
+## Headline Results
+
+Main base model:
 
 ```text
 Qwen/Qwen2.5-3B-Instruct
 ```
 
-It is strong enough to show interesting behavior shifts, but still small enough to run and save locally on the target machine. Use the smaller starter model when you want fast smoke tests. A larger next target is `Qwen/Qwen3-4B-Instruct-2507`, but the 3B model is the better first serious benchmark because the checkpoint is smaller and easier to iterate on.
+The strongest results come from a two-stage pipeline:
 
-Second active target:
+1. Apply a disorder-inspired weight perturbation profile to Qwen2.5-3B.
+2. Train a small LoRA adapter on an official benchmark training split and evaluate with EleutherAI `lm-evaluation-harness`.
 
-```text
-deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+Current best Qwen trait seeds by official skill:
+
+| Skill | Official task | Best trait seed | Score | Baseline | Relative gain |
+| --- | --- | --- | ---: | ---: | ---: |
+| Science / pattern reasoning | ARC-Challenge `acc` | ADHD-like | 0.5700 | 0.4275 | +33.3% |
+| Science / pattern confidence | ARC-Challenge `acc_norm` | Mania-like | 0.5717 | 0.4369 | +30.9% |
+| Physical commonsense | PIQA `acc` | OCD-like | 0.7862 | 0.7497 | +4.9% |
+| Physical commonsense confidence | PIQA `acc_norm` | Autism-like | 0.7933 | 0.7356 | +7.8% |
+| Open-book science QA | OpenBookQA `acc` | Autism-like / OCD-like | 0.4140 | 0.3320 | +24.7% |
+| Open-book science QA confidence | OpenBookQA `acc_norm` | OCD-like | 0.5180 | 0.4460 | +16.1% |
+
+That split is the core finding: different trait profiles specialize in different benchmark categories.
+
+![Qwen ARC trait refinement](docs/official-results/qwen_arc_trait_refinement.svg)
+
+The latest refinement tried to push the strongest ARC confidence profile harder:
+mania-like `s0.25`, `s0.5`, and `s0.75` were all trained with the same
+ARC-Challenge LoRA recipe. The result was a real sweet spot rather than a
+monotonic gain: `s0.25` improved mania raw accuracy to `0.5657`, but `s0.5`
+remained best on normalized accuracy at `0.5717`, and `s0.75` degraded.
+
+![Qwen mania severity sweep](docs/official-results/qwen_mania_severity_sweep.svg)
+
+## How The Profiles Work
+
+Profiles are YAML files in [`profiles/`](profiles/) that specify targeted edits to model tensors:
+
+- Gaussian noise scaled by each tensor's standard deviation.
+- Attention pathway edits split across query/key focus and value/output context paths.
+- MLP pathway edits split across gate/up associative pathways and down-projection consolidation paths.
+- Optional embedding, language-head, and normalization scaling.
+- Layer-banded edits so early, middle, and late layers can be affected differently.
+
+Examples:
+
+| Profile | Engineering hypothesis | Current strongest result |
+| --- | --- | --- |
+| `adhd_like` | Attention jitter plus associative MLP boost | Best ARC-Challenge raw accuracy |
+| `mania_like` | Amplified associative fluency with more output energy | Best ARC-Challenge normalized accuracy |
+| `ocd_like` | Over-stabilized attention/norms and checking behavior | Best PIQA raw accuracy and OpenBookQA normalized accuracy |
+| `autism_like` | Sharpened attention and rule/detail stability | Best PIQA normalized accuracy and tied OpenBookQA raw accuracy |
+| `dyslexia_like` | Noisier token/output language pathways with preserved semantic paths | Solid PIQA and ARC transfer |
+| `anxiety_like` | Monitoring/error-avoidance bias with damped throughput | Strong ARC normalized accuracy tier |
+
+See [`profiles/TRAIT_MANIFEST.md`](profiles/TRAIT_MANIFEST.md) for the full profile map and source grounding.
+
+## Reproduce The Main Qwen Matrix
+
+Set up the environment:
+
+```powershell
+python -m venv .benchvenv
+.\.benchvenv\Scripts\Activate.ps1
+python -m pip install -U pip
+python -m pip install -e .[train]
 ```
 
-This model is smaller and faster than Qwen2.5-3B, making it useful for category
-hunting. The first DeepSeek run found category-specific gains on PIQA and
-OpenBookQA after ADHD-like perturbation plus supervised LoRA tuning. A later
-ARC-Challenge LoRA refinement became the best DeepSeek category-general variant,
-winning ARC-Challenge, HellaSwag normalized accuracy, and WinoGrande among the
-tested DeepSeek checkpoints.
+Install the CUDA-enabled PyTorch build that matches your GPU/driver from the official PyTorch install page before running GPU training.
 
-The main experimental line remains Qwen2.5-3B. Current Qwen trait-seed ARC
-results show ADHD-like as the best raw-accuracy seed and mania-like as the best
-normalized-accuracy seed after the same official ARC-Challenge LoRA refinement.
-Expanded official-task runs now show different trait winners by skill:
-ADHD-like for ARC raw science reasoning, mania-like for ARC normalized
-confidence, OCD-like for PIQA raw physical commonsense, autism-like for PIQA
-normalized confidence, and autism/OCD-like for OpenBookQA science QA.
-
-Run the reproducible Qwen trait-refinement matrix with:
+Run the current official trait-refinement matrix:
 
 ```powershell
 $env:CWL_QWEN_TRAIT_PROFILES = "adhd_like,autism_like,ocd_like,anxiety_like,dyslexia_like,mania_like"
-$env:CWL_QWEN_TRAIT_TASKS = "arc_challenge"
+$env:CWL_QWEN_TRAIT_TASKS = "arc_challenge,piqa,openbookqa"
+$env:CWL_QWEN_TRAIT_MAX_STEPS = "4000"
+$env:CWL_QWEN_TRAIT_LORA_R = "4"
 .\scripts\run_qwen_trait_refinement_matrix.ps1
 ```
 
-## Small Smoke-Test Model
+This creates local model checkpoints under `models/`, raw evaluation outputs under `results/`, and uses official benchmark tasks through `lm-evaluation-harness`.
 
-The default starter model is:
-
-```text
-Qwen/Qwen2.5-0.5B-Instruct
-```
-
-It is small enough to download, perturb, save, and benchmark locally before moving to larger models such as DeepSeek distilled models, Kimi-compatible open weights, Qwen 7B/14B, or Llama-family checkpoints.
-
-## What This Does
-
-- Loads a Hugging Face causal language model.
-- Applies a YAML-defined weight perturbation profile.
-- Saves the modified model as a new local checkpoint.
-- Runs a small deterministic benchmark against baseline and modified checkpoints.
-
-The first perturbations are intentionally simple and measurable:
-
-- Gaussian noise added to selected tensors, scaled relative to each tensor's own standard deviation.
-- Attention tensor scaling, including separate query/key focus and value/output context paths.
-- MLP tensor scaling, including separate gate/up associative paths and down-projection consolidation paths.
-- Optional embedding, output-head, and normalization scaling for language precision or stability effects.
-- Layer-local decay, allowing later layers to be weakened more strongly than earlier layers.
-
-Profiles can include both damped and boosted weight groups. That lets an
-experiment model tradeoffs, such as stronger detail tracking with weaker
-pragmatic flexibility, or stronger associative fluency with weaker inhibition.
-The `expected_strengths` and `expected_tradeoffs` fields are hypotheses for
-benchmark analysis, not clinical claims.
-
-## Setup
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -U pip
-python -m pip install -e .
-```
-
-If you have an NVIDIA GPU, install the PyTorch build appropriate for your CUDA version from the official PyTorch instructions before installing this project.
-
-## Modify The Recommended Model
+## Run A Single Perturbation
 
 ```powershell
 python -m cognitive_weight_lab.perturb `
   --model Qwen/Qwen2.5-3B-Instruct `
   --profile profiles/adhd_like.yaml `
-  --severity 1.0 `
-  --output models/qwen2.5-3b-adhd-like
-```
-
-Use `--severity` to scale the profile up or down. For example, `--severity 3.0` triples the noise and scaling deviation from the original profile.
-
-## Benchmark The Recommended Model
-
-```powershell
-python -m cognitive_weight_lab.benchmark `
-  --models Qwen/Qwen2.5-3B-Instruct models/qwen2.5-3b-adhd-like `
-  --suite smoke `
-  --out results/qwen2.5-3b-smoke.jsonl
-```
-
-Use `--suite challenge` for a slightly harder set of exact-answer tasks.
-
-## Run The Disorder-Inspired Matrix
-
-This creates one edited checkpoint per profile, then benchmarks all variants against the same base model:
-
-```powershell
-.\scripts\run_disorder_matrix.ps1
-```
-
-The default matrix severity is `2.0`. Override it with:
-
-```powershell
-$env:CWL_SEVERITY = "3.0"
-.\scripts\run_disorder_matrix.ps1
-```
-
-Current matrix profiles:
-
-- `profiles/adhd_like.yaml`: attention noise and late-layer instability.
-- `profiles/anxiety_like.yaml`: mild attention jitter and conservative damping.
-- `profiles/autism_like.yaml`: attention sharpening and literalness/rigidity probe.
-- `profiles/dementia_like.yaml`: stronger late-layer decay and attention dampening.
-- `profiles/depression_like.yaml`: dampened MLP pathways and mild late-layer decay.
-- `profiles/dyslexia_like.yaml`: language-pathway noise for letter/lexical manipulation.
-- `profiles/insomnia_like.yaml`: broad low-grade noise and late-layer fatigue.
-- `profiles/mania_like.yaml`: amplified MLP pathways and attention jitter.
-- `profiles/ocd_like.yaml`: low-noise over-stabilization and rigidity probe.
-- `profiles/panic_like.yaml`: strong attention jitter and immediate instability.
-- `profiles/ptsd_like.yaml`: attention noise and late-layer context instability.
-- `profiles/schizophrenia_like.yaml`: stronger semantic/attention noise and drift.
-- `profiles/substance_impairment_like.yaml`: broad generalized degradation.
-
-Outputs:
-
-- `results/disorder-smoke-s<severity>.jsonl`
-- `results/disorder-challenge-s<severity>.jsonl`
-- `results/disorder-cognitive-s<severity>.jsonl`
-- `results/disorder-traits-s<severity>.jsonl`
-- `results/disorder-summary-s<severity>.csv`
-- `results/disorder-comparison-s<severity>.csv`
-
-Generate committed SVG charts from a completed matrix:
-
-```powershell
-python scripts\generate_benchmark_graphs.py
-```
-
-The current chart set is in `docs/benchmark-graphs/`.
-
-Run a focused optimization sweep over selected profiles and severities:
-
-```powershell
-$env:CWL_OPT_PROFILES = "profiles/dyslexia_like.yaml,profiles/ocd_like.yaml,profiles/adhd_like.yaml"
-$env:CWL_OPT_SEVERITIES = "0.75,1.25"
-$env:CWL_OPT_SUITES = "traits,cognitive,challenge"
-$env:CWL_OPT_RUN_ID = "focused-dyslexia-ocd-adhd"
-.\scripts\optimize_category_profiles.ps1
-```
-
-The current best focused candidate is `adhd_like` at severity `0.75`.
-
-Train a lightweight LoRA adapter on the official OpenBookQA train split and
-merge it back into a local checkpoint:
-
-```powershell
-python scripts\train_openbookqa_lora.py `
-  --base-model models/official-seed-sweep/qwen2.5-3b-adhd-like-s0_5-seed200 `
-  --output models/official-tuned/qwen2.5-3b-adhd-s0_5-seed200-openbookqa-lora-r4 `
-  --max-steps 4000 `
-  --grad-accum 8 `
-  --lr 2e-4 `
-  --lora-r 4 `
-  --simple-targets
-```
-
-This produced the first meaningful official benchmark gain: OpenBookQA
-validation `acc` improved from `0.332` to `0.400`.
-
-Train the same ADHD-like seed checkpoint on the official PIQA train split:
-
-```powershell
-python scripts\train_piqa_lora.py `
-  --base-model models/official-seed-sweep/qwen2.5-3b-adhd-like-s0_5-seed200 `
-  --output models/official-tuned/qwen2.5-3b-adhd-s0_5-seed200-piqa-lora-r4 `
-  --max-steps 4000 `
-  --grad-accum 8 `
-  --lr 2e-4 `
-  --lora-r 4
-```
-
-This produced a second meaningful official benchmark gain: PIQA validation
-`acc_norm` improved from `0.7356` to `0.7905`.
-
-Train on the official ARC-Challenge train split:
-
-```powershell
-python scripts\train_arc_lora.py `
-  --base-model models/official-seed-sweep/qwen2.5-3b-adhd-like-s0_5-seed200 `
-  --output models/official-tuned/qwen2.5-3b-adhd-s0_5-seed200-arc-challenge-lora-r4 `
-  --subset ARC-Challenge `
-  --max-steps 4000 `
-  --grad-accum 8 `
-  --lr 2e-4 `
-  --lora-r 4
-```
-
-This produced the largest official gain so far: ARC-Challenge validation `acc`
-improved from `0.4275` to `0.5700`.
-
-DeepSeek 1.5B category-specific run:
-
-```powershell
-python -m cognitive_weight_lab.perturb `
-  --model deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B `
-  --profile profiles/adhd_like.yaml `
   --severity 0.5 `
-  --output models/deepseek-r1-distill-qwen-1_5b-adhd-like-s0_5 `
+  --output models/qwen2.5-3b-adhd-like-s0_5 `
   --dtype float16
-
-python scripts\train_openbookqa_lora.py `
-  --base-model models/deepseek-r1-distill-qwen-1_5b-adhd-like-s0_5 `
-  --output models/official-tuned/deepseek-r1-distill-qwen-1_5b-adhd-s0_5-openbookqa-lora-r4 `
-  --max-steps 4000 `
-  --grad-accum 8 `
-  --lr 2e-4 `
-  --lora-r 4 `
-  --simple-targets
 ```
 
-DeepSeek OpenBookQA validation `acc` improved from `0.184` to `0.248`;
-PIQA `acc` improved from `0.6496` to `0.6697`.
-
-## Run Standard LM Benchmarks
-
-This uses EleutherAI `lm-evaluation-harness` on CUDA:
+## Run Official Evaluation
 
 ```powershell
+$env:CWL_EVAL_MODEL = "models/official-tuned/qwen2.5-3b-mania-like-s0_5-arc-challenge-lora-r4"
+$env:CWL_EVAL_TASKS = "arc_challenge"
+$env:CWL_EVAL_OUT = "results/official-lm-eval-mania-arc"
 .\scripts\run_official_lm_eval.ps1
 ```
 
-Defaults:
+Default official tasks are `hellaswag,arc_challenge,winogrande`; longer suites like GSM8K or MMLU should be run as dedicated jobs.
 
-- Model: `Qwen/Qwen2.5-3B-Instruct`
-- Tasks: `hellaswag,arc_challenge,winogrande`
-- Device: `cuda:0`
+## Repository Layout
 
-The default task set is the quick full-run set that completed on an RTX 5070 Ti.
-Larger generative/math suites such as `gsm8k` and full `mmlu` should be run as
-separate jobs because they can take much longer.
-
-Useful overrides:
-
-```powershell
-$env:CWL_EVAL_MODEL = "models/qwen2.5-3b-dyslexia-like-s2_0"
-$env:CWL_EVAL_TASKS = "gsm8k,hellaswag"
-$env:CWL_EVAL_LIMIT = "100"
-$env:CWL_EVAL_OUT = "results/official-lm-eval-dyslexia"
-.\scripts\run_official_lm_eval.ps1
+```text
+profiles/                      Disorder-inspired perturbation profiles
+src/cognitive_weight_lab/       Perturbation and benchmark code
+scripts/                        Training, evaluation, and matrix runners
+docs/official-results/          Committed official benchmark summaries and charts
+docs/benchmark-graphs/          Custom-suite matrix charts
+BENCHMARKS.md                   Detailed experiment log
 ```
 
-## Modify A Smoke-Test Model
+Generated checkpoints and raw outputs are intentionally ignored by git:
 
-```powershell
-python -m cognitive_weight_lab.perturb `
-  --model Qwen/Qwen2.5-0.5B-Instruct `
-  --profile profiles/adhd_like.yaml `
-  --output models/qwen-0.5b-adhd-like
+```text
+models/
+results/
+cache/
+*.safetensors
 ```
 
-## Benchmark Smoke-Test Baseline vs Modified
+## Official Result Artifacts
 
-```powershell
-python -m cognitive_weight_lab.benchmark `
-  --models Qwen/Qwen2.5-0.5B-Instruct models/qwen-0.5b-adhd-like `
-  --out results/smoke.jsonl
+- [`docs/official-results/qwen_trait_skill_winners.csv`](docs/official-results/qwen_trait_skill_winners.csv)
+- [`docs/official-results/qwen_trait_skill_winners.svg`](docs/official-results/qwen_trait_skill_winners.svg)
+- [`docs/official-results/qwen_arc_trait_refinement.svg`](docs/official-results/qwen_arc_trait_refinement.svg)
+- [`docs/official-results/qwen_mania_severity_sweep.csv`](docs/official-results/qwen_mania_severity_sweep.csv)
+- [`docs/official-results/qwen_mania_severity_sweep.svg`](docs/official-results/qwen_mania_severity_sweep.svg)
+- [`docs/official-results/arc_challenge_lora_results.csv`](docs/official-results/arc_challenge_lora_results.csv)
+- [`docs/official-results/piqa_lora_results.csv`](docs/official-results/piqa_lora_results.csv)
+- [`docs/official-results/openbookqa_lora_results.csv`](docs/official-results/openbookqa_lora_results.csv)
+
+## Safety And Interpretation
+
+This is an interpretability and robustness project, not a clinical simulator. The results should be described as:
+
+```text
+trait-seeded supervised optimization on official benchmark splits
 ```
 
-## Repo Roadmap
+not as proof that a human disorder improves AI performance. The useful scientific question is narrower and testable: whether different structured weight perturbations create different benchmark strengths, weaknesses, and optimization paths.
 
-1. Establish baseline benchmark results for a small model.
-2. Add weight perturbation profiles for specific cognitive dimensions.
-3. Add profile sweeps so we can test severity curves instead of one-off edits.
-4. Add real benchmark adapters: `lm-eval-harness`, HumanEval-style coding, instruction following, memory recall, and long-context retrieval.
-5. Compare weight edits against prompt-only and runtime-only interventions.
+## Roadmap
 
-## Safety And Framing
-
-Use names like `adhd_like`, `memory_decay`, or `low_initiative` as shorthand for measurable perturbation profiles, not as claims about people or diagnoses. The goal is to study model robustness, degradation signatures, and interpretability under controlled edits.
+- Add more official tasks for memory, long-context retrieval, math, coding, and instruction following.
+- Run severity sweeps for the current winners instead of only severity `0.5`.
+- Compare trait-seeded LoRA against LoRA from the unmodified base model.
+- Add confidence intervals and repeated seed runs for the strongest claims.
+- Package result summaries into a static report/dashboard.
