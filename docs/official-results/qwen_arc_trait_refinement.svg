@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen ARC-Challenge trait-seeded LoRA refinement</title>
+  <desc id="desc">Grouped bar chart comparing ARC-Challenge relative gains for ADHD-like, autism-like, and OCD-like Qwen trait seeds after LoRA tuning.</desc>
+  <rect width="900" height="380" fill="#f8fafc"/>
+  <text x="42" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">Qwen ARC-Challenge Trait Refinement</text>
+  <text x="42" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Qwen2.5-3B-Instruct, disability-inspired s0.5 seed checkpoint plus official ARC-Challenge LoRA.</text>
+  <line x1="112" y1="292" x2="840" y2="292" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="112" y1="232" x2="840" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="112" y1="172" x2="840" y2="172" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="112" y1="112" x2="840" y2="112" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="72" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">0%</text>
+  <text x="63" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">10%</text>
+  <text x="63" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">20%</text>
+  <text x="63" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">30%</text>
+  <rect x="168" y="92" width="58" height="200" rx="4" fill="#2563eb"/>
+  <rect x="236" y="130" width="58" height="162" rx="4" fill="#0f766e"/>
+  <rect x="390" y="115" width="58" height="177" rx="4" fill="#2563eb"/>
+  <rect x="458" y="141" width="58" height="151" rx="4" fill="#0f766e"/>
+  <rect x="612" y="111" width="58" height="181" rx="4" fill="#2563eb"/>
+  <rect x="680" y="125" width="58" height="167" rx="4" fill="#0f766e"/>
+  <text x="166" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+33.3%</text>
+  <text x="236" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+27.0%</text>
+  <text x="388" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+29.5%</text>
+  <text x="458" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+25.2%</text>
+  <text x="610" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+30.1%</text>
+  <text x="680" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">+27.9%</text>
+  <text x="174" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">ADHD-like</text>
+  <text x="393" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">Autism-like</text>
+  <text x="629" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#111827">OCD-like</text>
+  <rect x="640" y="34" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="662" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">accuracy relative gain</text>
+  <rect x="640" y="58" width="14" height="14" rx="2" fill="#0f766e"/>
+  <text x="662" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">normalized accuracy relative gain</text>
+  <text x="42" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">ADHD-like wins raw accuracy; OCD-like wins normalized accuracy. These are engineering profile names, not clinical claims.</text>
+</svg>

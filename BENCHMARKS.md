@@ -27,6 +27,7 @@ Official tuned-result artifacts are committed under `docs/official-results/`:
 - `deepseek_1_5b_lora_results.csv`
 - `deepseek_1_5b_category_sweep.csv`
 - `official_tuned_gains.svg`
+- `qwen_arc_trait_refinement.svg`
 - `deepseek_1_5b_gains.svg`
 - `deepseek_1_5b_category_sweep.svg`
 
@@ -257,6 +258,31 @@ Interpretation: ARC-Challenge is the strongest official result so far. The
 absolute gain is many times larger than the reported standard errors. As with
 OpenBookQA and PIQA, the result is task-specific supervised tuning seeded from
 the perturbed checkpoint, not evidence that the perturbation alone is better.
+
+### Qwen Trait-Seed ARC Refinement
+
+To keep the main experiment on `Qwen/Qwen2.5-3B-Instruct`, two additional
+disability-inspired trait seeds were tested with the same ARC-Challenge LoRA
+recipe:
+
+- `autism_like` s0.5 seed850: sharpened attention/detail tracking hypothesis.
+- `ocd_like` s0.5 seed446: over-stabilized checking/exactness hypothesis.
+
+Official ARC-Challenge validation comparison:
+
+| Trait Seed | Metric | Score | Baseline | Delta | Relative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ADHD-like s0.5 seed200 + ARC LoRA | acc | 0.5700 | 0.4275 | +0.1425 | +33.3% |
+| ADHD-like s0.5 seed200 + ARC LoRA | acc_norm | 0.5546 | 0.4369 | +0.1177 | +27.0% |
+| Autism-like s0.5 seed850 + ARC LoRA | acc | 0.5538 | 0.4275 | +0.1263 | +29.5% |
+| Autism-like s0.5 seed850 + ARC LoRA | acc_norm | 0.5469 | 0.4369 | +0.1101 | +25.2% |
+| OCD-like s0.5 seed446 + ARC LoRA | acc | 0.5563 | 0.4275 | +0.1288 | +30.1% |
+| OCD-like s0.5 seed446 + ARC LoRA | acc_norm | 0.5589 | 0.4369 | +0.1220 | +27.9% |
+
+Interpretation: ADHD-like remains the best Qwen trait seed for raw
+ARC-Challenge accuracy, while OCD-like now has the best normalized accuracy.
+That suggests two different useful trait directions: ADHD-like for answer-hit
+rate, and OCD-like for stronger likelihood separation among answer choices.
 
 ### Second Model: DeepSeek R1 Distill Qwen 1.5B
 

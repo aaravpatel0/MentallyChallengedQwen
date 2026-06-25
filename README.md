@@ -27,6 +27,10 @@ ARC-Challenge LoRA refinement became the best DeepSeek category-general variant,
 winning ARC-Challenge, HellaSwag normalized accuracy, and WinoGrande among the
 tested DeepSeek checkpoints.
 
+The main experimental line remains Qwen2.5-3B. Current Qwen trait-seed ARC
+results show ADHD-like as the best raw-accuracy seed and OCD-like as the best
+normalized-accuracy seed after the same official ARC-Challenge LoRA refinement.
+
 ## Small Smoke-Test Model
 
 The default starter model is:
