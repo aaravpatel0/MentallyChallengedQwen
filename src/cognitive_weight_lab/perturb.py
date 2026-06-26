@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 from pathlib import Path
 
 import torch
@@ -16,11 +17,14 @@ def main() -> None:
     parser.add_argument("--profile", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--severity", type=float, default=1.0)
+    parser.add_argument("--seed", type=int, help="Override the profile seed for replication runs.")
     parser.add_argument("--dtype", choices=["auto", "float16", "bfloat16", "float32"], default="auto")
     args = parser.parse_args()
 
     dtype = _resolve_dtype(args.dtype)
     profile = scale_profile(load_profile(args.profile), args.severity)
+    if args.seed is not None:
+        profile = replace(profile, seed=args.seed)
 
     print(f"Loading model: {args.model}")
     model = AutoModelForCausalLM.from_pretrained(

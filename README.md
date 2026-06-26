@@ -171,6 +171,13 @@ cache/
 - [`docs/official-results/piqa_lora_results.csv`](docs/official-results/piqa_lora_results.csv)
 - [`docs/official-results/openbookqa_lora_results.csv`](docs/official-results/openbookqa_lora_results.csv)
 
+## Research Writeup Prep
+
+- [`docs/research/RESEARCH_PROTOCOL.md`](docs/research/RESEARCH_PROTOCOL.md) defines the minimum replication matrix needed for a journal-style claim.
+- [`docs/research/MANUSCRIPT_OUTLINE.md`](docs/research/MANUSCRIPT_OUTLINE.md) sketches the paper structure and safe result language.
+- [`docs/research/official_results_all.csv`](docs/research/official_results_all.csv) aggregates local official benchmark JSON outputs.
+- [`docs/research/qwen_trait_claims.csv`](docs/research/qwen_trait_claims.csv) compares Qwen variants against the matching Qwen baseline.
+
 ## Safety And Interpretation
 
 This is an interpretability and robustness project, not a clinical simulator. The results should be described as:
