@@ -173,6 +173,7 @@ cache/
 
 ## Research Writeup Prep
 
+- [`docs/research/RESEARCH_JOURNAL.md`](docs/research/RESEARCH_JOURNAL.md) is a journal-style pilot manuscript draft based on the current data.
 - [`docs/research/RESEARCH_PROTOCOL.md`](docs/research/RESEARCH_PROTOCOL.md) defines the minimum replication matrix needed for a journal-style claim.
 - [`docs/research/MANUSCRIPT_OUTLINE.md`](docs/research/MANUSCRIPT_OUTLINE.md) sketches the paper structure and safe result language.
 - [`docs/research/official_results_all.csv`](docs/research/official_results_all.csv) aggregates local official benchmark JSON outputs.
