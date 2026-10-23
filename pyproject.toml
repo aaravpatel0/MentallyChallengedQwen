@@ -24,6 +24,12 @@ dev = [
 ]
 train = [
   "peft>=0.19",
+  "datasets>=3.0",
+]
+physical = [
+  "peft>=0.19",
+  "pillow>=10.0",
+  "transformers>=4.51",
 ]
 
 [tool.setuptools.packages.find]

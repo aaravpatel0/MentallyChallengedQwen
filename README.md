@@ -1,5 +1,11 @@
 # MentallyChallenged Qwen
 
+> Research status (October 2026): the older benchmark gains below are not a
+> demonstrated physical-AI or drone result. The [research pivot](docs/research/RESEARCH_PIVOT.md)
+> proposes intervention-aligned adaptation; the [real-flight gate pilot](docs/research/PULP_DRONET_EVENT_BENCHMARK.md)
+> was negative on held-out collision-label onsets. No revolutionary model
+> change or onboard deployment has been verified.
+
 Controlled experiments for editing local LLM weights with disorder-inspired trait profiles, then measuring where each variant improves or fails on official benchmarks.
 
 > Important: this project does **not** claim that a model has ADHD, autism, OCD, mania, dementia, depression, or any human condition. The profile names are engineering shorthand for reproducible weight perturbations inspired by cognitive traits such as distractibility, detail focus, associative fluency, memory decay, over-stabilized checking, or reduced initiative.
@@ -173,6 +179,8 @@ cache/
 
 ## Research Writeup Prep
 
+- [`docs/research/PHYSICAL_STUDY_RUNBOOK.md`](docs/research/PHYSICAL_STUDY_RUNBOOK.md) describes the implemented counterfactual navigation pilot and its commands. It has no trained Qwen result yet.
+- [`docs/research/RESEARCH_PIVOT.md`](docs/research/RESEARCH_PIVOT.md) specifies the proposed intervention-aligned method and controls.
 - [`docs/research/RESEARCH_JOURNAL.md`](docs/research/RESEARCH_JOURNAL.md) is a journal-style pilot manuscript draft based on the current data.
 - [`docs/research/RESEARCH_PROTOCOL.md`](docs/research/RESEARCH_PROTOCOL.md) defines the minimum replication matrix needed for a journal-style claim.
 - [`docs/research/MANUSCRIPT_OUTLINE.md`](docs/research/MANUSCRIPT_OUTLINE.md) sketches the paper structure and safe result language.

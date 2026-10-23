@@ -9,6 +9,8 @@ __pycache__/
 models/
 results/
 cache/
+data/physical_pairs_v1/
+data/physical_pairs_v2/
 
 *.safetensors
 *.bin
